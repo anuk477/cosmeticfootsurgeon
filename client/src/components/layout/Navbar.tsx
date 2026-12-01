@@ -23,14 +23,14 @@ import { trackEvent } from "@/lib/analytics";
 import { treatmentNavigation } from "@/lib/treatment-navigation";
 
 function NavbarSocialLinks({ mobile = false }: { mobile?: boolean }) {
-  const linkClass = cn("flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-primary transition-colors hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary", mobile && "border border-primary/15 bg-accent/50");
+  const linkClass = cn("relative flex h-11 shrink-0 items-center justify-center rounded-full text-primary transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary", mobile ? "w-11 border border-primary/15 bg-accent/50 hover:bg-accent" : "w-5 after:absolute after:inset-y-0 after:-inset-x-3 after:rounded-full after:transition-colors hover:after:bg-accent");
   return (
-    <div className="flex items-center gap-1" aria-label="Social profiles">
+    <div className={cn("flex items-center", mobile ? "gap-1" : "gap-4 2xl:gap-6")} aria-label="Social profiles">
       <a href="https://www.instagram.com/cosmeticfootsurgery" target="_blank" rel="noopener noreferrer" aria-label="Instagram (opens in a new tab)" className={linkClass}>
-        <Instagram className="h-5 w-5" aria-hidden="true" />
+        <Instagram className="relative z-10 h-5 w-5" aria-hidden="true" />
       </a>
       <a href="https://www.tiktok.com/@cosmeticfootsurgery" target="_blank" rel="noopener noreferrer" aria-label="TikTok (opens in a new tab)" className={linkClass}>
-        <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor" className="relative z-10 h-5 w-5" aria-hidden="true">
           <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.3 0 .59.05.86.13V9.4a6.33 6.33 0 0 0-1-.05A6.34 6.34 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43V8.05a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.04-.48z" />
         </svg>
       </a>
@@ -174,7 +174,7 @@ export function Navbar() {
           </NavigationMenu>
         </div>
 
-        <div className="col-start-3 row-start-1 flex flex-nowrap items-center justify-end gap-3 2xl:gap-4">
+        <div className="col-start-3 row-start-1 flex flex-nowrap items-center justify-end gap-4 2xl:gap-6">
           <a href={`tel:${phone.replace(/\s+/g, "")}`} onClick={() => trackEvent("contact_click", { channel: "phone", placement: "navbar_desktop" })} className="hidden min-h-11 min-[1600px]:flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium text-primary hover:text-primary/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
             <Phone size={16} aria-hidden="true" />
             <span data-testid="text-nav-phone">{phone}</span>
