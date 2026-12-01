@@ -98,7 +98,7 @@ export function Navbar() {
           </a>
         </div>
       </div>
-      <div className="mx-auto grid w-full max-w-[1680px] min-h-20 grid-cols-[2.75rem_minmax(0,1fr)_2.75rem] items-center gap-2 px-4 py-3 md:px-6 xl:grid-cols-[auto_minmax(0,1fr)_auto] xl:gap-4">
+      <div className="mx-auto grid w-full max-w-[1680px] min-h-20 grid-cols-[2.75rem_minmax(0,1fr)_2.75rem] items-center gap-2 px-4 py-3 md:px-6 xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] xl:gap-4">
         <Link href="/" className="relative col-start-2 row-start-1 flex min-w-0 flex-col items-center text-center xl:col-start-1 xl:justify-self-start">
           <span className="font-serif text-lg font-semibold sm:text-2xl text-primary tracking-tight leading-none" data-testid="text-brand-name">
             {siteName}
@@ -175,7 +175,7 @@ export function Navbar() {
         </div>
 
         <div className="col-start-3 row-start-1 flex flex-nowrap items-center justify-end gap-3 2xl:gap-4">
-          <div className="hidden 2xl:flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium text-primary">
+          <div className="hidden min-[1600px]:flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium text-primary">
             <Phone size={16} />
             <span data-testid="text-nav-phone">{phone}</span>
           </div>
