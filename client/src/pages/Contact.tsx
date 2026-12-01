@@ -200,13 +200,13 @@ export default function Contact() {
 
               <div className="bg-white p-8 rounded-2xl shadow-sm border border-border">
                 <h2 className="text-2xl font-serif text-primary mb-6" data-testid="text-form-title">{formTitle}</h2>
-                {import.meta.env.VITE_STATIC_PREVIEW === "true" ? (
-                  <div className="space-y-4 text-muted-foreground">
-                    <p>This is a website preview. Online enquiries and photo uploads are unavailable here. Please contact the clinic directly.</p>
-                    <a className="block text-primary underline" href={`tel:${phone.replace(/\s+/g, "")}`}>{phone}</a>
-                    <a className="block break-words text-primary underline" href={`mailto:${email}`}>{email}</a>
+                {import.meta.env.VITE_STATIC_PREVIEW === "true" && (
+                  <div className="mb-6 rounded-lg border border-primary/15 bg-accent/50 p-4 text-sm leading-relaxed text-muted-foreground" id="preview-form-notice">
+                    <p>Preview only: this form shows the website design and cannot send enquiries or upload photos. Please do not enter personal details here. Contact the clinic by <a className="text-primary underline" href={`tel:${phone.replace(/\s+/g, "")}`}>phone</a> or <a className="text-primary underline" href={`mailto:${email}`}>email</a>.</p>
                   </div>
-                ) : <form className="space-y-6" onSubmit={handleSubmit}>
+                )}
+                <form onSubmit={handleSubmit} aria-describedby={import.meta.env.VITE_STATIC_PREVIEW === "true" ? "preview-form-notice" : undefined}>
+                  <fieldset disabled={import.meta.env.VITE_STATIC_PREVIEW === "true"} className="min-w-0 space-y-6 [&_input:disabled]:opacity-100 [&_textarea:disabled]:opacity-100">
                   <div className="grid gap-2">
                     <Label htmlFor="name">{nameLabel}</Label>
                     <Input id="name" placeholder={namePlaceholder} required value={formData.name} onChange={handleChange} data-testid="input-name" />
@@ -260,12 +260,13 @@ export default function Contact() {
                   <Button 
                     type="submit" 
                     className="w-full bg-primary text-white hover:bg-primary/90 h-12 text-lg font-serif"
-                    disabled={isSubmitting}
+                    disabled={isSubmitting || import.meta.env.VITE_STATIC_PREVIEW === "true"}
                     data-testid="button-submit"
                   >
                     {isSubmitting ? "Sending..." : formButton}
                   </Button>
-                </form>}
+                  </fieldset>
+                </form>
               </div>
             </div>
 
