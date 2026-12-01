@@ -1,6 +1,6 @@
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Phone, Menu, Mail, ChevronDown } from "lucide-react";
+import { Phone, Menu, Mail, ChevronDown, Instagram } from "lucide-react";
 import { useState, useEffect } from "react";
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
@@ -21,6 +21,22 @@ import { useSiteSettings } from "@/hooks/use-settings";
 import { pathSegment } from "@/lib/url";
 import { trackEvent } from "@/lib/analytics";
 import { treatmentNavigation } from "@/lib/treatment-navigation";
+
+function NavbarSocialLinks() {
+  const linkClass = "flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-primary transition-colors hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary";
+  return (
+    <div className="flex items-center gap-1" aria-label="Social profiles">
+      <a href="https://www.instagram.com/cosmeticfootsurgery" target="_blank" rel="noopener noreferrer" aria-label="Instagram (opens in a new tab)" className={linkClass}>
+        <Instagram className="h-5 w-5" aria-hidden="true" />
+      </a>
+      <a href="https://www.tiktok.com/@cosmeticfootsurgery" target="_blank" rel="noopener noreferrer" aria-label="TikTok (opens in a new tab)" className={linkClass}>
+        <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5" aria-hidden="true">
+          <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.3 0 .59.05.86.13V9.4a6.33 6.33 0 0 0-1-.05A6.34 6.34 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43V8.05a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.04-.48z" />
+        </svg>
+      </a>
+    </div>
+  );
+}
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -164,6 +180,9 @@ export function Navbar() {
             <span data-testid="text-nav-phone">{phone}</span>
           </div>
           <div className="hidden xl:flex">
+            <NavbarSocialLinks />
+          </div>
+          <div className="hidden xl:flex">
             <LanguageSwitcher />
           </div>
           <Button asChild className="hidden h-11 shrink-0 items-center justify-center bg-primary px-6 py-0 text-center font-serif leading-none text-white hover:bg-primary/90 xl:ml-2 xl:inline-flex" data-testid="button-nav-cta">
@@ -219,6 +238,7 @@ export function Navbar() {
                 <Link href="/contact" className="flex min-h-11 items-center text-lg font-medium hover:text-primary">{contactLabel}</Link>
 
                 <div className="h-px bg-border my-3" />
+                <NavbarSocialLinks />
                 <LanguageSwitcher />
                 <div className="flex min-h-11 items-center gap-2 text-sm font-medium text-primary">
                   <Phone size={16} />
