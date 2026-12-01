@@ -121,7 +121,6 @@ export const treatmentImages: Record<string, string[]> = {
   ],
   "bunion-surgery": [
     "/treatments/bunion-surgery/bunion-surgery-1.jpg",
-    "/treatments/bunion-surgery/bunion-surgery-2.jpg",
     "/treatments/bunion-surgery/bunion-surgery-3.jpg",
     "/treatments/bunion-surgery/bunion-surgery-4.jpg",
     "/treatments/bunion-surgery/bunion-surgery-5.jpg",
