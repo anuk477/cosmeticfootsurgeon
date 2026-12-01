@@ -175,10 +175,10 @@ export function Navbar() {
         </div>
 
         <div className="col-start-3 row-start-1 flex flex-nowrap items-center justify-end gap-3 2xl:gap-4">
-          <div className="hidden min-[1600px]:flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium text-primary">
-            <Phone size={16} />
+          <a href={`tel:${phone.replace(/\s+/g, "")}`} onClick={() => trackEvent("contact_click", { channel: "phone", placement: "navbar_desktop" })} className="hidden min-h-11 min-[1600px]:flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium text-primary hover:text-primary/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <Phone size={16} aria-hidden="true" />
             <span data-testid="text-nav-phone">{phone}</span>
-          </div>
+          </a>
           <div className="hidden xl:flex">
             <NavbarSocialLinks />
           </div>
