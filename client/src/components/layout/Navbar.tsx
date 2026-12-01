@@ -1,0 +1,255 @@
+import { Link, useLocation } from "wouter";
+import { Button } from "@/components/ui/button";
+import { Phone, Menu, Mail, ChevronDown } from "lucide-react";
+import { useState, useEffect } from "react";
+import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { LanguageSwitcher } from "./LanguageSwitcher";
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+  navigationMenuTriggerStyle,
+} from "@/components/ui/navigation-menu";
+import { useQuery } from "@tanstack/react-query";
+import { cn } from "@/lib/utils";
+import React from "react";
+import { useSiteSettings } from "@/hooks/use-settings";
+import { pathSegment } from "@/lib/url";
+import { trackEvent } from "@/lib/analytics";
+import { treatmentNavigation } from "@/lib/treatment-navigation";
+
+export function Navbar() {
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [location] = useLocation();
+  const settings = useSiteSettings();
+
+  const siteName = settings.site_name || "Cosmetic Foot Surgery";
+  const tagline = settings.site_tagline || "The Harley Street Foot & Ankle Centre";
+  const phone = settings.contact_phone || "0207 870 1076";
+  const email = settings.contact_email || "jackie@foot-surgery.co.uk";
+  const ctaText = settings.nav_cta_text || "Book Consultation";
+  const homeLabel = settings.nav_home_label || "Home";
+  const treatmentsLabel = settings.nav_treatments_label || "Treatments";
+  const teamLabel = settings.nav_team_label || "Our Team";
+  const videosLabel = settings.nav_videos_label || "Videos";
+  const contactLabel = settings.nav_contact_label || "Contact";
+
+  const { data: cmsTreatments = [] } = useQuery<{ id: string; shortDescription: string }[]>({
+    queryKey: ["/api/treatments"],
+    staleTime: Infinity,
+  });
+  const treatments = treatmentNavigation.map((treatment) => ({
+    ...treatment,
+    shortDescription: cmsTreatments.find((item) => item.id === treatment.id)?.shortDescription,
+  }));
+
+  const { data: pages = [] } = useQuery<any[]>({
+    queryKey: ["/api/pages"],
+    staleTime: Infinity,
+  });
+  const navPages = pages.filter((p: any) => p.showInNav);
+
+  useEffect(() => {
+    const handleScroll = () => setIsScrolled(window.scrollY > 20);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const midPoint = Math.ceil(treatments.length / 2);
+  const leftCol = treatments.slice(0, midPoint);
+  const rightCol = treatments.slice(midPoint);
+
+  return (
+    <nav
+      className={`sticky top-0 z-50 w-full transition-all duration-300 ${
+        isScrolled ? "bg-white/95 backdrop-blur-md border-b border-border/40 shadow-sm" : "bg-transparent"
+      }`}
+    >
+      <div className="xl:hidden bg-primary text-white">
+        <div className="container mx-auto flex flex-wrap items-center justify-center gap-x-4 gap-y-1 px-4 py-2 text-xs">
+          <a href={`tel:${phone.replace(/\s+/g, "")}`} onClick={() => trackEvent("contact_click", { channel: "phone", placement: "navbar_mobile" })} className="flex items-center gap-1.5 hover:opacity-80 transition-opacity" data-testid="link-mobile-header-phone">
+            <Phone size={12} />
+            <span>{phone}</span>
+          </a>
+          <a href={`mailto:${email}`} onClick={() => trackEvent("contact_click", { channel: "email", placement: "navbar_mobile" })} className="flex items-center gap-1.5 min-w-0 hover:opacity-80 transition-opacity" data-testid="link-mobile-header-email">
+            <Mail size={12} className="shrink-0" />
+            <span className="truncate">{email}</span>
+          </a>
+        </div>
+      </div>
+      <div className="container mx-auto grid min-h-20 grid-cols-[2.75rem_minmax(0,1fr)_2.75rem] items-center gap-2 px-4 py-3 md:px-6 xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] xl:gap-4">
+        <Link href="/" className="relative col-start-2 row-start-1 flex min-w-0 flex-col items-center text-center xl:col-start-1 xl:justify-self-center">
+          <span className="font-serif text-lg font-semibold sm:text-2xl text-primary tracking-tight leading-none" data-testid="text-brand-name">
+            {siteName}
+          </span>
+          <span className="mt-1 text-[9px] uppercase tracking-wider text-muted-foreground sm:text-[10px] sm:tracking-widest" data-testid="text-brand-tagline">
+            {tagline}
+          </span>
+        </Link>
+
+        <div className="col-start-2 row-start-1 hidden min-w-0 items-center justify-center xl:flex">
+          <NavigationMenu>
+            <NavigationMenuList className="flex-wrap justify-center gap-1">
+              <NavigationMenuItem>
+                <Link href="/" className={cn(navigationMenuTriggerStyle(), location === "/" && "text-primary bg-accent/50")}>
+                  {homeLabel}
+                </Link>
+              </NavigationMenuItem>
+
+              <NavigationMenuItem>
+                <NavigationMenuTrigger className={cn(location.startsWith("/treatment") && "text-primary bg-accent/50")}>
+                  {treatmentsLabel}
+                </NavigationMenuTrigger>
+                <NavigationMenuContent>
+                  <div className="grid grid-cols-2 gap-3 p-4 w-[600px] max-h-[calc(100dvh-7rem)] overflow-y-auto bg-white">
+                    <div className="space-y-1">
+                      {leftCol.map((t: any) => (
+                        <ListItem key={t.id} title={t.title} href={`/treatment/${pathSegment(t.id)}`}>
+                          {t.shortDescription}
+                        </ListItem>
+                      ))}
+                    </div>
+                    <div className="space-y-1">
+                      {rightCol.map((t: any) => (
+                        <ListItem key={t.id} title={t.title} href={`/treatment/${pathSegment(t.id)}`}>
+                          {t.shortDescription}
+                        </ListItem>
+                      ))}
+                    </div>
+                  </div>
+                </NavigationMenuContent>
+              </NavigationMenuItem>
+
+              <NavigationMenuItem>
+                <Link href="/about" className={cn(navigationMenuTriggerStyle(), location === "/about" && "text-primary bg-accent/50")}>
+                  {teamLabel}
+                </Link>
+              </NavigationMenuItem>
+
+              <NavigationMenuItem>
+                <Link href="/videos" className={cn(navigationMenuTriggerStyle(), location === "/videos" && "text-primary bg-accent/50")}>
+                  {videosLabel}
+                </Link>
+              </NavigationMenuItem>
+
+              {navPages.map((p: any) => (
+                <NavigationMenuItem key={p.id}>
+                  <Link
+                    href={`/${p.id}`}
+                    className={cn(navigationMenuTriggerStyle(), location === `/${p.id}` && "text-primary bg-accent/50")}
+                    data-testid={`link-nav-page-${p.id}`}
+                  >
+                    {p.title}
+                  </Link>
+                </NavigationMenuItem>
+              ))}
+
+              <NavigationMenuItem>
+                <Link href="/contact" className={cn(navigationMenuTriggerStyle(), location === "/contact" && "text-primary bg-accent/50")}>
+                  {contactLabel}
+                </Link>
+              </NavigationMenuItem>
+            </NavigationMenuList>
+          </NavigationMenu>
+        </div>
+
+        <div className="col-start-3 row-start-1 flex items-center justify-center gap-x-6 gap-y-3 xl:flex-wrap 2xl:gap-x-8">
+          <div className="hidden 2xl:flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium text-primary">
+            <Phone size={16} />
+            <span data-testid="text-nav-phone">{phone}</span>
+          </div>
+          <div className="hidden xl:flex">
+            <LanguageSwitcher />
+          </div>
+          <Button asChild className="hidden h-11 shrink-0 items-center justify-center bg-primary px-6 py-0 text-center font-serif leading-none text-white hover:bg-primary/90 xl:ml-2 xl:inline-flex" data-testid="button-nav-cta">
+            <Link href="/contact" onClick={() => trackEvent("consultation_cta_click", { placement: "navbar_desktop" })}>
+              <span className="relative -top-px leading-none">{ctaText}</span>
+            </Link>
+          </Button>
+
+          <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
+            <SheetTrigger asChild>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="h-11 w-11 xl:hidden"
+                aria-label="Open menu"
+              >
+                <Menu className="h-6 w-6" aria-hidden="true" />
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="right" className="overflow-y-auto" aria-describedby={undefined}>
+              <SheetTitle className="sr-only">Navigation menu</SheetTitle>
+              <div className="flex flex-col gap-1 mt-8">
+                <Link href="/" className="flex min-h-11 items-center text-lg font-medium hover:text-primary">{homeLabel}</Link>
+
+                <Collapsible>
+                  <CollapsibleTrigger className="group flex min-h-11 w-full items-center justify-between gap-3 text-left text-lg font-medium hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm">
+                    {treatmentsLabel}
+                    <ChevronDown className="h-5 w-5 shrink-0 transition-transform motion-reduce:transition-none group-data-[state=open]:rotate-180" aria-hidden="true" />
+                  </CollapsibleTrigger>
+                  <CollapsibleContent className="mobile-treatment-list">
+                    <div className="grid grid-cols-1 border-l border-border pl-3 my-2">
+                    {treatments.map((t: any) => (
+                      <Link key={t.id} href={`/treatment/${pathSegment(t.id)}`} onClick={() => setIsMobileMenuOpen(false)} className="text-sm text-muted-foreground hover:text-primary min-h-11 py-2 flex items-center">
+                        {t.title}
+                      </Link>
+                    ))}
+                    </div>
+                  </CollapsibleContent>
+                </Collapsible>
+
+                <Link href="/about" className="flex min-h-11 items-center text-lg font-medium hover:text-primary">{teamLabel}</Link>
+                <Link href="/videos" className="flex min-h-11 items-center text-lg font-medium hover:text-primary">{videosLabel}</Link>
+                {navPages.map((p: any) => (
+                  <Link
+                    key={p.id}
+                    href={`/${p.id}`}
+                    className="flex min-h-11 items-center text-lg font-medium hover:text-primary"
+                    data-testid={`link-mobile-page-${p.id}`}
+                  >
+                    {p.title}
+                  </Link>
+                ))}
+                <Link href="/contact" className="flex min-h-11 items-center text-lg font-medium hover:text-primary">{contactLabel}</Link>
+
+                <div className="h-px bg-border my-3" />
+                <LanguageSwitcher />
+                <div className="flex min-h-11 items-center gap-2 text-sm font-medium text-primary">
+                  <Phone size={16} />
+                  <span>{phone}</span>
+                </div>
+                <Button asChild className="mt-3 h-11 w-full items-center justify-center bg-primary px-6 py-0 text-center font-serif leading-none text-white hover:bg-primary/90">
+                  <Link href="/contact" onClick={() => { setIsMobileMenuOpen(false); trackEvent("consultation_cta_click", { placement: "navbar_mobile" }); }}>
+                    <span className="relative -top-px leading-none">{ctaText}</span>
+                  </Link>
+                </Button>
+              </div>
+            </SheetContent>
+          </Sheet>
+        </div>
+      </div>
+    </nav>
+  );
+}
+
+const ListItem = React.forwardRef<
+  HTMLDivElement,
+  { title: string; href: string; children?: React.ReactNode; className?: string }
+>(({ className, title, children, href }, ref) => (
+  <NavigationMenuLink asChild>
+  <Link href={href} className={cn(
+    "block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground",
+    className
+  )}>
+    <div ref={ref} className="text-sm font-medium leading-snug">{title}</div>
+    {children && <p className="whitespace-normal break-words text-xs leading-snug text-muted-foreground">{children}</p>}
+  </Link>
+  </NavigationMenuLink>
+))
+ListItem.displayName = "ListItem";

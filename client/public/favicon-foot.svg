@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Cosmetic Foot Surgery</title>
+  <rect width="64" height="64" rx="14" fill="#196661"/>
+  <g fill="#F1ECE4">
+    <ellipse cx="40.5" cy="14.5" rx="5" ry="6" transform="rotate(18 40.5 14.5)"/>
+    <ellipse cx="29.5" cy="14.5" rx="3.5" ry="4.5" transform="rotate(-8 29.5 14.5)"/>
+    <ellipse cx="21.5" cy="19" rx="3" ry="3.8" transform="rotate(-25 21.5 19)"/>
+    <ellipse cx="16.5" cy="25.5" rx="2.6" ry="3.2" transform="rotate(-35 16.5 25.5)"/>
+    <ellipse cx="14.8" cy="32.5" rx="2.2" ry="2.7" transform="rotate(-35 14.8 32.5)"/>
+    <path d="M34 23C39 21 45 23 45 28C45 33 40 37 39 42C38 46 40 50 36 53C33 56 27 56 24 52C21 48 23 44 22 40C21 36 19 33 22 29C25 26 29 25 34 23Z"/>
+  </g>
+</svg>

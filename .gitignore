@@ -1,0 +1,64 @@
+# Frontend preview repository: keep client/, shared/, package files and Vite config.
+# Active website images and videos under client/ must remain included.
+
+# Backend and database tooling
+/server/
+/migrations/
+/drizzle.config.ts
+/script/
+
+# Dependencies and generated builds
+node_modules/
+/dist/
+/build/
+/coverage/
+.vite/
+*.tsbuildinfo
+vite.config.ts.*
+
+# Local settings, credentials and environment files
+/.local/
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Database files and exports
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+*.sql
+*.dump
+
+# Working media, render sources and duplicate export folders
+/output/
+/generated-artifacts/
+/images/
+/videos/
+*.blend
+*.blend1
+*.tar.gz
+*.zip
+
+# Internal handover and development notes
+/docs/
+/SOURCE-HANDOVER.md
+
+# Logs, temporary files and editor/OS files
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+Desktop.ini
+/.idea/
+/.vscode/
+/.vercel/
+/.netlify/
