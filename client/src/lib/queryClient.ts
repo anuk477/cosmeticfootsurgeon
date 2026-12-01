@@ -1,4 +1,6 @@
 import { QueryClient, QueryFunction } from "@tanstack/react-query";
+import { isStaticPreview } from "./preview";
+import publicPreview from "@/data/public-preview.json";
 
 async function throwIfResNotOk(res: Response) {
   if (!res.ok) {
@@ -29,6 +31,18 @@ export const getQueryFn: <T>(options: {
 }) => QueryFunction<T> =
   ({ on401: unauthorizedBehavior }) =>
   async ({ queryKey }) => {
+    if (isStaticPreview) {
+      const [, api, collection, id] = String(queryKey[0]).split("/");
+      if (api !== "api" || !Object.hasOwn(publicPreview, collection)) {
+        if (unauthorizedBehavior === "returnNull") return null;
+        throw new Error("This feature needs the clinic backend and is unavailable in the preview.");
+      }
+      const data = publicPreview[collection as keyof typeof publicPreview];
+      if (!id) return structuredClone(data);
+      const item = Array.isArray(data) ? data.find((item) => String(item.id) === decodeURIComponent(id)) : undefined;
+      if (!item) throw new Error("Page not found");
+      return structuredClone(item);
+    }
     const res = await fetch(queryKey.join("/") as string, {
       credentials: "include",
     });

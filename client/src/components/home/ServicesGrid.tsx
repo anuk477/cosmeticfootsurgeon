@@ -1,3 +1,4 @@
+import { siteAsset } from "@/lib/preview";
 import { ArrowRight } from "lucide-react";
 import { Link } from "wouter";
 import { useQuery } from "@tanstack/react-query";
@@ -46,7 +47,7 @@ export function ServicesGrid() {
                 >
                   <div className="aspect-square overflow-hidden bg-secondary/30">
                     <img
-                      src={getTreatmentImages(item.id, item.images)[0] || feetImage}
+                      src={siteAsset(getTreatmentImages(item.id, item.images)[0] || feetImage)}
                       alt={item.title}
                       loading="lazy"
                       className="block h-full w-full object-contain"

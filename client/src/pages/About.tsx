@@ -1,3 +1,4 @@
+import { siteHtml } from "@/lib/preview";
 import { pageSeo, londonConsultationContent } from "@shared/site-seo";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -46,7 +47,7 @@ export default function About() {
           <div className="mx-auto w-full max-w-7xl px-4 md:px-8">
             <div
               className="prose prose-lg prose-slate max-w-none prose-headings:font-serif prose-headings:text-primary prose-blockquote:bg-secondary/30 prose-blockquote:rounded-xl prose-blockquote:border-secondary prose-blockquote:py-4 prose-blockquote:px-6 prose-blockquote:not-italic"
-              dangerouslySetInnerHTML={{ __html: content }}
+              dangerouslySetInnerHTML={{ __html: siteHtml(content) }}
               data-testid="text-about-content"
             />
 
@@ -55,12 +56,12 @@ export default function About() {
                 <Separator className="my-12" />
                 <div
                   className="prose prose-lg prose-slate max-w-none prose-headings:font-serif prose-headings:text-primary"
-                  dangerouslySetInnerHTML={{ __html: teamContent }}
+                  dangerouslySetInnerHTML={{ __html: siteHtml(teamContent) }}
                   data-testid="text-about-team"
                 />
               </>
             )}
-            <div className="prose prose-lg prose-slate mt-12 max-w-none prose-headings:font-serif prose-headings:text-primary prose-a:text-primary" dangerouslySetInnerHTML={{ __html: londonConsultationContent }} />
+            <div className="prose prose-lg prose-slate mt-12 max-w-none prose-headings:font-serif prose-headings:text-primary prose-a:text-primary" dangerouslySetInnerHTML={{ __html: siteHtml(londonConsultationContent) }} />
           </div>
         </section>
       </main>

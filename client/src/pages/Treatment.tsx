@@ -1,3 +1,4 @@
+import { siteHtml, siteAsset } from "@/lib/preview";
 import { treatmentPageHeading, londonConsultationContent } from "@shared/site-seo";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -30,8 +31,8 @@ function ProcedureVideo({ src, label }: { src: string; label: string }) {
         aria-label={label}
         className="block w-full h-auto bg-black"
       >
-        <source src={src} type="video/mp4" />
-        Your browser does not support embedded video. <a href={src}>Download the {label.toLowerCase()}</a>.
+        <source src={siteAsset(src)} type="video/mp4" />
+        Your browser does not support embedded video. <a href={siteAsset(src)}>Download the {label.toLowerCase()}</a>.
       </video>
       <button type="button" aria-label={playing ? "Pause video" : "Play video"} className="absolute bottom-12 right-2 flex h-10 w-10 items-center justify-center rounded-full bg-black/70 text-white opacity-80 transition-opacity hover:opacity-100 focus-visible:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white" onClick={() => { const video = videoRef.current; if (video) { if (video.paused) void video.play().catch(() => {}); else video.pause(); } }}>
         {playing ? <Pause size={18} aria-hidden="true" /> : <Play size={18} aria-hidden="true" />}
@@ -77,7 +78,7 @@ export default function Treatment() {
 
   if (!treatment) return <NotFound />;
 
-  const images = getTreatmentImages(treatment.id, treatment.images);
+  const images = getTreatmentImages(treatment.id, treatment.images).map(siteAsset);
   const tikTokProcedureVideo = treatment.id === "toe-lengthening"
     ? "7632672280807574806"
     : treatment.id === "foot-narrowing"
@@ -121,10 +122,10 @@ export default function Treatment() {
             <div className="min-w-0 lg:col-span-2 [overflow-wrap:anywhere]">
               <div
                 className="prose sm:prose-lg prose-slate max-w-none prose-headings:font-serif prose-headings:text-primary prose-a:text-primary hover:prose-a:text-primary/80"
-                dangerouslySetInnerHTML={{ __html: treatment.content }}
+                dangerouslySetInnerHTML={{ __html: siteHtml(treatment.content) }}
               />
 
-              <div className="prose sm:prose-lg prose-slate mt-10 max-w-none prose-headings:font-serif prose-headings:text-primary prose-a:text-primary" dangerouslySetInnerHTML={{ __html: londonConsultationContent }} />
+              <div className="prose sm:prose-lg prose-slate mt-10 max-w-none prose-headings:font-serif prose-headings:text-primary prose-a:text-primary" dangerouslySetInnerHTML={{ __html: siteHtml(londonConsultationContent) }} />
 
               <p className="mt-8 text-muted-foreground">Learn more about <Link href="/" className="text-primary underline">cosmetic foot surgery in London</Link>, <Link href="/about" className="text-primary underline">meet our team</Link> or <Link href="/contact" className="text-primary underline">arrange a consultation</Link>.</p>
 

@@ -1,3 +1,4 @@
+import { siteHtml } from "@/lib/preview";
 import { useSiteSettings } from "@/hooks/use-settings";
 import { homeIntroduction, homeCareContent, homeFaqContent } from "@shared/home-content";
 
@@ -20,7 +21,7 @@ export function HomeContent({ section }: { section: "introduction" | "care" | "f
       <div className="mx-auto w-full max-w-7xl px-4 md:px-8">
         <div
           className="prose prose-lg prose-slate max-w-none prose-headings:font-serif prose-headings:text-primary prose-h2:text-2xl md:prose-h2:text-3xl prose-h2:mt-12 first:prose-h2:mt-0 prose-p:leading-relaxed prose-a:text-primary prose-img:rounded-xl"
-          dangerouslySetInnerHTML={{ __html: content }}
+          dangerouslySetInnerHTML={{ __html: siteHtml(content) }}
         />
       </div>
     </section>

@@ -1,3 +1,4 @@
+import { siteHtml } from "@/lib/preview";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { useRoute, Link } from "wouter";
@@ -52,7 +53,7 @@ export default function Page() {
           <div
             className="prose prose-lg prose-slate max-w-none prose-headings:font-serif prose-headings:text-primary prose-a:text-primary hover:prose-a:text-primary/80"
             data-testid="text-page-content"
-            dangerouslySetInnerHTML={{ __html: page.content }}
+            dangerouslySetInnerHTML={{ __html: siteHtml(page.content) }}
           />
         </div>
       </main>

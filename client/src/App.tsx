@@ -1,6 +1,6 @@
 import { CookieConsentProvider } from "@/components/CookieConsent";
 import { lazy, Suspense, useEffect } from "react";
-import { Switch, Route, useLocation, Redirect } from "wouter";
+import { Switch, Route, useLocation, Redirect, Router as WouterRouter } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider, useQuery } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -102,12 +102,14 @@ function Router() {
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
+      <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
       <CookieConsentProvider>
       <TooltipProvider>
         <Toaster />
         <Router />
       </TooltipProvider>
       </CookieConsentProvider>
+      </WouterRouter>
     </QueryClientProvider>
   );
 }

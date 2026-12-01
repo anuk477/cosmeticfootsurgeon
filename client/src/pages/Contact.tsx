@@ -72,6 +72,7 @@ export default function Contact() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (import.meta.env.VITE_STATIC_PREVIEW === "true") return;
     if (!photoConsent && !inPersonPreference) { toast({ title: "Please select an option", description: "Choose whether to send photos or request an in-person consultation.", variant: "destructive" }); return; }
     if (photos.length && !photoConsent) { toast({ title: "Photo consent required", description: "Select the photo consent option or remove the attached photos.", variant: "destructive" }); return; }
     if (photos.length > 3 || photos.some((f) => f.size > 5 * 1024 * 1024 || !["image/jpeg", "image/png", "image/webp"].includes(f.type))) { toast({ title: "Check your photos", description: "Attach up to 3 JPG, PNG or WebP images, up to 5 MB each.", variant: "destructive" }); return; }
@@ -199,7 +200,13 @@ export default function Contact() {
 
               <div className="bg-white p-8 rounded-2xl shadow-sm border border-border">
                 <h2 className="text-2xl font-serif text-primary mb-6" data-testid="text-form-title">{formTitle}</h2>
-                <form className="space-y-6" onSubmit={handleSubmit}>
+                {import.meta.env.VITE_STATIC_PREVIEW === "true" ? (
+                  <div className="space-y-4 text-muted-foreground">
+                    <p>This is a website preview. Online enquiries and photo uploads are unavailable here. Please contact the clinic directly.</p>
+                    <a className="block text-primary underline" href={`tel:${phone.replace(/\s+/g, "")}`}>{phone}</a>
+                    <a className="block break-words text-primary underline" href={`mailto:${email}`}>{email}</a>
+                  </div>
+                ) : <form className="space-y-6" onSubmit={handleSubmit}>
                   <div className="grid gap-2">
                     <Label htmlFor="name">{nameLabel}</Label>
                     <Input id="name" placeholder={namePlaceholder} required value={formData.name} onChange={handleChange} data-testid="input-name" />
@@ -258,7 +265,7 @@ export default function Contact() {
                   >
                     {isSubmitting ? "Sending..." : formButton}
                   </Button>
-                </form>
+                </form>}
               </div>
             </div>
 
