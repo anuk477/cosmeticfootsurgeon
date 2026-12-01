@@ -98,8 +98,8 @@ export function Navbar() {
           </a>
         </div>
       </div>
-      <div className="container mx-auto grid min-h-20 grid-cols-[2.75rem_minmax(0,1fr)_2.75rem] items-center gap-2 px-4 py-3 md:px-6 xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] xl:gap-4">
-        <Link href="/" className="relative col-start-2 row-start-1 flex min-w-0 flex-col items-center text-center xl:col-start-1 xl:justify-self-center">
+      <div className="mx-auto grid w-full max-w-[1680px] min-h-20 grid-cols-[2.75rem_minmax(0,1fr)_2.75rem] items-center gap-2 px-4 py-3 md:px-6 xl:grid-cols-[auto_minmax(0,1fr)_auto] xl:gap-4">
+        <Link href="/" className="relative col-start-2 row-start-1 flex min-w-0 flex-col items-center text-center xl:col-start-1 xl:justify-self-start">
           <span className="font-serif text-lg font-semibold sm:text-2xl text-primary tracking-tight leading-none" data-testid="text-brand-name">
             {siteName}
           </span>
@@ -110,7 +110,7 @@ export function Navbar() {
 
         <div className="col-start-2 row-start-1 hidden min-w-0 items-center justify-center xl:flex">
           <NavigationMenu>
-            <NavigationMenuList className="flex-wrap justify-center gap-1">
+            <NavigationMenuList className="flex-nowrap justify-center gap-1">
               <NavigationMenuItem>
                 <Link href="/" className={cn(navigationMenuTriggerStyle(), location === "/" && "text-primary bg-accent/50")}>
                   {homeLabel}
@@ -174,7 +174,7 @@ export function Navbar() {
           </NavigationMenu>
         </div>
 
-        <div className="col-start-3 row-start-1 flex items-center justify-center gap-x-6 gap-y-3 xl:flex-wrap 2xl:gap-x-8">
+        <div className="col-start-3 row-start-1 flex flex-nowrap items-center justify-end gap-3 2xl:gap-4">
           <div className="hidden 2xl:flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium text-primary">
             <Phone size={16} />
             <span data-testid="text-nav-phone">{phone}</span>
@@ -185,7 +185,7 @@ export function Navbar() {
           <div className="hidden xl:flex">
             <LanguageSwitcher />
           </div>
-          <Button asChild className="hidden h-11 shrink-0 items-center justify-center bg-primary px-6 py-0 text-center font-serif leading-none text-white hover:bg-primary/90 xl:ml-2 xl:inline-flex" data-testid="button-nav-cta">
+          <Button asChild className="hidden h-11 shrink-0 items-center justify-center bg-primary px-5 py-0 text-center font-serif leading-none text-white hover:bg-primary/90 xl:inline-flex" data-testid="button-nav-cta">
             <Link href="/contact" onClick={() => trackEvent("consultation_cta_click", { placement: "navbar_desktop" })}>
               <span className="relative -top-px leading-none">{ctaText}</span>
             </Link>
