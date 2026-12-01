@@ -1,8 +1,10 @@
 export const isStaticPreview = import.meta.env.VITE_STATIC_PREVIEW === "true";
 
 export function siteAsset(url: string) {
+  const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+  if (base && url.startsWith(`${base}/`)) return url;
   return url.startsWith("/") && !url.startsWith("//")
-    ? `${import.meta.env.BASE_URL.replace(/\/$/, "")}${url}`
+    ? `${base}${url}`
     : url;
 }
 
