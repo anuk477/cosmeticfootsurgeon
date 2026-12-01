@@ -22,8 +22,8 @@ import { pathSegment } from "@/lib/url";
 import { trackEvent } from "@/lib/analytics";
 import { treatmentNavigation } from "@/lib/treatment-navigation";
 
-function NavbarSocialLinks() {
-  const linkClass = "flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-primary transition-colors hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary";
+function NavbarSocialLinks({ mobile = false }: { mobile?: boolean }) {
+  const linkClass = cn("flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-primary transition-colors hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary", mobile && "border border-primary/15 bg-accent/50");
   return (
     <div className="flex items-center gap-1" aria-label="Social profiles">
       <a href="https://www.instagram.com/cosmeticfootsurgery" target="_blank" rel="noopener noreferrer" aria-label="Instagram (opens in a new tab)" className={linkClass}>
@@ -202,7 +202,7 @@ export function Navbar() {
                 <Menu className="h-6 w-6" aria-hidden="true" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="overflow-y-auto" aria-describedby={undefined}>
+            <SheetContent side="right" className="w-[min(88vw,360px)] overflow-y-auto" aria-describedby={undefined}>
               <SheetTitle className="sr-only">Navigation menu</SheetTitle>
               <div className="flex flex-col gap-1 mt-8">
                 <Link href="/" className="flex min-h-11 items-center text-lg font-medium hover:text-primary">{homeLabel}</Link>
@@ -237,18 +237,21 @@ export function Navbar() {
                 ))}
                 <Link href="/contact" className="flex min-h-11 items-center text-lg font-medium hover:text-primary">{contactLabel}</Link>
 
-                <div className="h-px bg-border my-3" />
-                <NavbarSocialLinks />
-                <LanguageSwitcher />
-                <div className="flex min-h-11 items-center gap-2 text-sm font-medium text-primary">
-                  <Phone size={16} />
-                  <span>{phone}</span>
-                </div>
-                <Button asChild className="mt-3 h-11 w-full items-center justify-center bg-primary px-6 py-0 text-center font-serif leading-none text-white hover:bg-primary/90">
+                <div className="mt-4 border-t border-border pt-4 space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <LanguageSwitcher />
+                    <NavbarSocialLinks mobile />
+                  </div>
+                  <a href={`tel:${phone.replace(/\s+/g, "")}`} onClick={() => trackEvent("contact_click", { channel: "phone", placement: "navbar_mobile_menu" })} className="flex min-h-11 items-center gap-2 text-sm font-medium text-primary hover:text-primary/80">
+                    <Phone size={16} aria-hidden="true" />
+                    <span>{phone}</span>
+                  </a>
+                <Button asChild className="h-11 w-full items-center justify-center bg-primary px-4 py-0 text-center font-serif leading-none text-white hover:bg-primary/90">
                   <Link href="/contact" onClick={() => { setIsMobileMenuOpen(false); trackEvent("consultation_cta_click", { placement: "navbar_mobile" }); }}>
                     <span className="relative -top-px leading-none">{ctaText}</span>
                   </Link>
                 </Button>
+                </div>
               </div>
             </SheetContent>
           </Sheet>
