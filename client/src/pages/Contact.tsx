@@ -200,12 +200,7 @@ export default function Contact() {
 
               <div className="bg-white p-8 rounded-2xl shadow-sm border border-border">
                 <h2 className="text-2xl font-serif text-primary mb-6" data-testid="text-form-title">{formTitle}</h2>
-                {import.meta.env.VITE_STATIC_PREVIEW === "true" && (
-                  <div className="mb-6 rounded-lg border border-primary/15 bg-accent/50 p-4 text-sm leading-relaxed text-muted-foreground" id="preview-form-notice">
-                    <p>Preview only: this form shows the website design and cannot send enquiries or upload photos. Please do not enter personal details here. Contact the clinic by <a className="text-primary underline" href={`tel:${phone.replace(/\s+/g, "")}`}>phone</a> or <a className="text-primary underline" href={`mailto:${email}`}>email</a>.</p>
-                  </div>
-                )}
-                <form onSubmit={handleSubmit} aria-describedby={import.meta.env.VITE_STATIC_PREVIEW === "true" ? "preview-form-notice" : undefined}>
+                <form onSubmit={handleSubmit}>
                   <fieldset disabled={import.meta.env.VITE_STATIC_PREVIEW === "true"} className="min-w-0 space-y-6 [&_input:disabled]:opacity-100 [&_textarea:disabled]:opacity-100">
                   <div className="grid gap-2">
                     <Label htmlFor="name">{nameLabel}</Label>
