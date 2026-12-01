@@ -8,6 +8,6 @@ GitHub Actions builds and publishes the frontend when `main` changes. The build 
 
 The preview supports direct links and refreshes for all public pages. It uses a repository URL prefix for navigation and media. Search engine indexing is disabled for the preview.
 
-GitHub Pages cannot run the clinic backend. Enquiry submissions, photo uploads and admin functions are unavailable. The contact page displays the full enquiry form for design review, with disabled fields. The normal local/backend application keeps its existing form and API behavior.
+GitHub Pages cannot run the clinic backend. The contact form is interactive for design review: visitors can type, select options and choose local photos. Submitting it only shows a preview message; no enquiry or photo is sent, uploaded or saved. Admin functions remain unavailable. The normal local/backend application keeps its existing form and API behavior.
 
 The existing full-stack `npm run build` command is for the local project, whose backend is deliberately excluded from this frontend repository. Use `npm run build:pages` for this repository's static preview.

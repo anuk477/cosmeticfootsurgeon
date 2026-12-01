@@ -72,7 +72,10 @@ export default function Contact() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (import.meta.env.VITE_STATIC_PREVIEW === "true") return;
+    if (import.meta.env.VITE_STATIC_PREVIEW === "true") {
+      toast({ title: "Preview form", description: "Nothing was sent or uploaded. Please contact the clinic by phone or email to make an enquiry." });
+      return;
+    }
     if (!photoConsent && !inPersonPreference) { toast({ title: "Please select an option", description: "Choose whether to send photos or request an in-person consultation.", variant: "destructive" }); return; }
     if (photos.length && !photoConsent) { toast({ title: "Photo consent required", description: "Select the photo consent option or remove the attached photos.", variant: "destructive" }); return; }
     if (photos.length > 3 || photos.some((f) => f.size > 5 * 1024 * 1024 || !["image/jpeg", "image/png", "image/webp"].includes(f.type))) { toast({ title: "Check your photos", description: "Attach up to 3 JPG, PNG or WebP images, up to 5 MB each.", variant: "destructive" }); return; }
@@ -201,7 +204,7 @@ export default function Contact() {
               <div className="bg-white p-8 rounded-2xl shadow-sm border border-border">
                 <h2 className="text-2xl font-serif text-primary mb-6" data-testid="text-form-title">{formTitle}</h2>
                 <form onSubmit={handleSubmit}>
-                  <fieldset disabled={import.meta.env.VITE_STATIC_PREVIEW === "true"} className="min-w-0 space-y-6 [&_input:disabled]:opacity-100 [&_textarea:disabled]:opacity-100">
+                  <fieldset className="min-w-0 space-y-6">
                   <div className="grid gap-2">
                     <Label htmlFor="name">{nameLabel}</Label>
                     <Input id="name" placeholder={namePlaceholder} required value={formData.name} onChange={handleChange} data-testid="input-name" />
@@ -255,7 +258,7 @@ export default function Contact() {
                   <Button 
                     type="submit" 
                     className="w-full bg-primary text-white hover:bg-primary/90 h-12 text-lg font-serif"
-                    disabled={isSubmitting || import.meta.env.VITE_STATIC_PREVIEW === "true"}
+                    disabled={isSubmitting}
                     data-testid="button-submit"
                   >
                     {isSubmitting ? "Sending..." : formButton}
