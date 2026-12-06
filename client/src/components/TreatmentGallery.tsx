@@ -74,16 +74,17 @@ export function TreatmentGallery({
 
       <Dialog open={openIndex !== null} onOpenChange={(o) => !o && close()}>
         <DialogContent
-          className="max-w-4xl w-full bg-black/95 border-0 p-0 overflow-hidden [&>button]:hidden"
+          className="h-[calc(100dvh-1rem)] w-[calc(100vw-1rem)] max-w-none gap-0 rounded-lg bg-black/95 border-0 p-0 overflow-hidden [&>button]:hidden"
+          aria-describedby={undefined}
           data-testid="dialog-gallery"
         >
           <DialogTitle className="sr-only">{title} photo gallery</DialogTitle>
           {openIndex !== null && (
-            <div className="relative flex items-center justify-center">
+            <div className="relative flex h-full min-h-0 min-w-0 items-center justify-center">
               <img
                 src={images[openIndex]}
                 alt={`${title} — patient result ${openIndex + 1}`}
-                className="max-h-[80vh] w-auto mx-auto object-contain"
+                className="h-full w-full object-contain"
               />
 
               <button
@@ -91,7 +92,7 @@ export function TreatmentGallery({
                 onClick={close}
                 aria-label="Close"
                 data-testid="button-gallery-close"
-                className="absolute top-3 right-3 flex items-center justify-center w-10 h-10 rounded-full bg-white/15 text-white hover:bg-white/30 transition-colors"
+                className="absolute top-3 right-3 flex items-center justify-center w-11 h-11 rounded-full bg-black/70 text-white hover:bg-black/90 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -103,7 +104,7 @@ export function TreatmentGallery({
                     onClick={prev}
                     aria-label="Previous image"
                     data-testid="button-gallery-prev"
-                    className="absolute left-3 top-1/2 -translate-y-1/2 flex items-center justify-center w-11 h-11 rounded-full bg-white/15 text-white hover:bg-white/30 transition-colors"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 flex items-center justify-center w-11 h-11 rounded-full bg-black/70 text-white hover:bg-black/90 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                   >
                     <ChevronLeft className="w-6 h-6" />
                   </button>
@@ -112,7 +113,7 @@ export function TreatmentGallery({
                     onClick={next}
                     aria-label="Next image"
                     data-testid="button-gallery-next"
-                    className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center justify-center w-11 h-11 rounded-full bg-white/15 text-white hover:bg-white/30 transition-colors"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center justify-center w-11 h-11 rounded-full bg-black/70 text-white hover:bg-black/90 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                   >
                     <ChevronRight className="w-6 h-6" />
                   </button>
