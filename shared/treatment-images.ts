@@ -2,36 +2,44 @@ import { originalTreatmentImages } from "./original-treatment-images";
 
 export const featuredTreatmentImages: Record<string, string[]> = {
   "ingrown-toenail": [
-    "/treatments/ingrown-toenail/ingrown-toe-nail.jpg"
+    "/treatments/ingrown-toenail/ingrown-toenail-1.jpg"
   ],
   "corn-removal": [
-    "/treatments/corn-removal/corn-removal-featured.jpg"
+    "/treatments/corn-removal/corn-removal-1.jpg"
   ],
   "overlapping-toe": [
     "/treatments/overlapping-toe/overlapping-toes.jpg"
   ],
   "lumps-and-bumps": [
-    "/treatments/lumps-and-bumps/lumps-and-bumps.png"
+    "/treatments/lumps-and-bumps/lumps-and-bumps-1.jpg"
   ],
   "toe-tuft": [
     "/treatments/toe-tuft/toe-tuft.png",
     "/treatments/toe-tuft/toe-tuft-before-and-after.jpg"
   ],
   "bunion-surgery": [
-    "/treatments/bunion-surgery/bunion-correction-cleaned.png"
+    "/treatments/bunion-surgery/bunion-surgery-1.jpg"
   ],
   "foot-narrowing": [
-    "/treatments/foot-narrowing/foot-narrowing-cleaned.png"
+    "/treatments/foot-narrowing/foot-narrowing-1.jpg"
   ],
   "curved-toe-correction": [
     "/treatments/curved-toe-correction/clinodactyly-cleaned.png"
   ],
   "toe-lengthening": [
-    "/treatments/toe-lengthening/toe-lengthening-cleaned.png"
+    "/treatments/toe-lengthening/toe-lengthening-1.jpg"
   ],
   "toe-shortening": [
-    "/treatments/toe-shortening/toe-shortening-cleaned.png",
-    "/treatments/toe-shortening/big-toe-shortening-cleaned.png"
+    "/treatments/toe-shortening/toe-shortening-1.jpg"
+  ],
+  "joined-toes": [
+    "/treatments/joined-toes/joined-toes-1.jpg"
+  ],
+  "tailors-bunion": [
+    "/treatments/tailors-bunion/tailors-bunion-1.jpg"
+  ],
+  "toe-deformities": [
+    "/treatments/toe-deformities/toe-deformities-1.jpg"
   ]
 };
 
@@ -126,6 +134,10 @@ export const treatmentImages: Record<string, string[]> = {
 
 export function getTreatmentImages(id: string, images: string[] = []): string[] {
   return Array.from(new Set([...(treatmentImages[id] ?? []), ...images]));
+}
+
+export function getTreatmentThumbnail(id: string, images: string[] = []): string | undefined {
+  return featuredTreatmentImages[id]?.[0] ?? getTreatmentImages(id, images)[0];
 }
 
 // Restore the original procedure galleries without changing homepage cards or

@@ -9,7 +9,7 @@ import { trackEvent } from "@/lib/analytics";
 
 import { procedureTreatments } from "@shared/treatment-content";
 import { homeSeo } from "@shared/home-content";
-import { getTreatmentImages } from "@shared/treatment-images";
+import { getTreatmentThumbnail } from "@shared/treatment-images";
 
 export function ServicesGrid() {
   const { data: cmsTreatments, isLoading } = useQuery<any[]>({
@@ -47,7 +47,7 @@ export function ServicesGrid() {
                 >
                   <div className="aspect-square overflow-hidden bg-secondary/30">
                     <img
-                      src={siteAsset(getTreatmentImages(item.id, item.images)[0] || feetImage)}
+                      src={siteAsset(getTreatmentThumbnail(item.id, item.images) || feetImage)}
                       alt={item.title}
                       loading="lazy"
                       className="block h-full w-full object-contain"
