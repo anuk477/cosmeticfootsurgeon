@@ -9,7 +9,7 @@ test("all eight selected posts produce platform embed URLs", () => {
   assert.equal(ig.posts.length, 4);
   assert.deepEqual(tt.invalidLines, []);
   assert.deepEqual(ig.invalidLines, []);
-  assert.equal(tt.posts[0].embedUrl, "https://www.tiktok.com/player/v1/7566688650293939478?autoplay=0");
+  assert.equal(tt.posts[0].embedUrl, "https://www.tiktok.com/player/v1/7566688650293939478?autoplay=1&muted=1");
   assert.equal(ig.posts[0].embedUrl, "https://www.instagram.com/p/Dc0kii_uYxc/embed/");
   assert.equal(ig.posts[3].embedUrl, "https://www.instagram.com/p/Dcd0c6esxX_/embed/");
 });

@@ -56,7 +56,7 @@ export default function Videos() {
               {videosPageTikTokIds.map((id, index) => (
                 <article key={id} className="mx-auto w-full max-w-[360px] overflow-hidden rounded-xl border border-border bg-white shadow-sm">
                   <iframe
-                    src={`https://www.tiktok.com/player/v1/${id}?autoplay=0`}
+                    src={`https://www.tiktok.com/player/v1/${id}?autoplay=1&muted=1`}
                     title={`Cosmetic Foot Surgery TikTok video ${index + 1}`}
                     className="aspect-[9/16] w-full border-0"
                     loading="eager"

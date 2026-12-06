@@ -146,7 +146,7 @@ export default function Treatment() {
                   {tikTokProcedureVideo ? (
                     <figure>
                       <iframe
-                        src={`https://www.tiktok.com/player/v1/${tikTokProcedureVideo}?autoplay=0&controls=1`}
+                        src={`https://www.tiktok.com/player/v1/${tikTokProcedureVideo}?autoplay=1&muted=1&loop=1&controls=1`}
                         title={`${treatment.title} surgery video`}
                         className="block aspect-[9/16] w-full border-0 bg-black"
                         loading="eager"

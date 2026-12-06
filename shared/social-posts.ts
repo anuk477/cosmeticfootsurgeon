@@ -38,7 +38,7 @@ export function parseSocialPost(input: string, platform: SocialPlatform): Social
       return {
         platform, id: match[2],
         url: `https://www.tiktok.com/${match[1]}/video/${match[2]}`,
-        embedUrl: `https://www.tiktok.com/player/v1/${match[2]}?autoplay=0`,
+        embedUrl: `https://www.tiktok.com/player/v1/${match[2]}?autoplay=1&muted=1`,
       };
     }
     if (!["www.instagram.com", "instagram.com"].includes(url.hostname)) return null;
