@@ -38,6 +38,7 @@ export const originalTreatmentImages: Record<string, string[]> = {
     "/treatments/toe-lengthening/toe-lengthening-6.jpg",
   ],
   "ingrown-toenail": [
+    "/treatments/ingrown-toenail/ingrown-toe-nail.jpg",
     "/treatments/ingrown-toenail/ingrown-toenail-1.jpg",
   ],
   "toe-deformities": [
