@@ -74,7 +74,7 @@ export function TreatmentGallery({
 
       <Dialog open={openIndex !== null} onOpenChange={(o) => !o && close()}>
         <DialogContent
-          className="h-[calc(100dvh-1rem)] w-[calc(100vw-1rem)] max-w-none gap-0 rounded-lg bg-black/95 border-0 p-0 overflow-hidden [&>button]:hidden"
+          className="h-[85dvh] w-[90vw] max-w-6xl gap-0 rounded-lg bg-black/95 border-0 p-0 overflow-hidden [&>button]:hidden"
           aria-describedby={undefined}
           data-testid="dialog-gallery"
         >
