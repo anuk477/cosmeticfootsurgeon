@@ -1,5 +1,5 @@
 import { siteHtml } from "@/lib/preview";
-import { pageSeo, londonConsultationContent } from "@shared/site-seo";
+import { pageSeo } from "@shared/site-seo";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { motion } from "framer-motion";
@@ -61,7 +61,6 @@ export default function About() {
                 />
               </>
             )}
-            <div className="prose prose-lg prose-slate mt-12 max-w-none prose-headings:font-serif prose-headings:text-primary prose-a:text-primary" dangerouslySetInnerHTML={{ __html: siteHtml(londonConsultationContent) }} />
           </div>
         </section>
       </main>

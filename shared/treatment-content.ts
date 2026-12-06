@@ -14,11 +14,6 @@ const additionalTreatments = [
     content: `<h2>Overlapping Toes</h2><p>An overlapping toe sits over the toe beside it. It may be flexible or fixed in position, and can cause rubbing or difficulty finding comfortable shoes.</p><h3>Your consultation</h3><p>Assessment focuses on the position and flexibility of the toe, pressure on the skin and the effect on walking and footwear. Your clinician will discuss whether treatment is needed and what you hope to achieve.</p><h3>Treatment options</h3><p>Roomier shoes, toe protection or orthotics may help relieve pressure. Some flexible toes can benefit from clinician-guided strapping or splinting. Surgery may be considered when non-surgical measures do not adequately relieve symptoms; the operation is selected for the individual deformity.</p><h3>Planning recovery</h3><p>If surgery is recommended, ask about wound care, permitted walking, time away from work and returning to regular shoes. Your surgeon will explain the expected result, limitations and risks before you decide.</p><p><a href="https://www.healthnz.govt.nz/health-topics/conditions-treatments/feet-and-ankles/overlapping-toes" target="_blank" rel="noopener noreferrer">Further information: Health New Zealand — overlapping toes</a></p>`,
   },
   {
-    id: "polydactyly",
-    shortDescription: "Individual assessment of an extra toe and options for surgical correction.",
-    content: `<h2>Polydactyly</h2><p>Polydactyly means being born with an extra finger or toe. An extra toe may be connected by soft tissue alone, or may include bone and a joint. This difference matters when planning treatment.</p><h3>Assessment before surgery</h3><p>A specialist assessment establishes how the extra toe is attached. An X-ray may be needed when bone is involved. Discuss any discomfort, footwear difficulties and concerns about appearance, as well as the benefits and limitations of removal.</p><h3>The procedure</h3><p>The surgical plan depends on the anatomy. Removal of a soft-tissue attachment differs from correction involving bone or a joint. Your surgeon will explain the proposed operation, anaesthetic and any additional assessment required.</p><h3>Aftercare and follow-up</h3><p>Before treatment, discuss dressings, wound checks, pain relief and activity restrictions. Recovery is individual, and your team will provide instructions for the procedure performed. For a child, contact the clinic to confirm the appropriate specialist service.</p><p><a href="https://www.cuh.nhs.uk/patient-information/polydactyly-removal/" target="_blank" rel="noopener noreferrer">Further information: Cambridge University Hospitals — polydactyly removal</a></p>`,
-  },
-  {
     id: "toe-tuft",
     shortDescription: "A consultation to discuss concerns about the shape or prominence of the toe tip.",
     content: `<h2>Toe Tuft</h2><p>If you are concerned about the shape or prominence of the tip of a toe, a consultation is the starting point for discussing your options. Bring details of any rubbing, discomfort, nail changes or difficulty with shoes.</p><h3>Understanding your concern</h3><p>Your clinician will clarify what you mean by toe tuft treatment, examine the toe and discuss the change you would like to achieve. The treatment plan depends on the cause of the concern and the findings at assessment.</p><h3>Discussing a procedure</h3><p>Ask which options are appropriate, whether surgery is necessary and what changes can realistically be expected. The exact technique, anaesthetic and suitability will be discussed after assessment.</p><h3>Planning ahead</h3><p>If a procedure is recommended, your consultation should cover its benefits, risks, alternatives and aftercare. Ask about dressings, walking, footwear and follow-up so you can plan around your individual treatment.</p>`,
@@ -26,22 +21,58 @@ const additionalTreatments = [
 ];
 
 export const treatmentSeo: Record<string, { title: string; description: string }> = {
-  "flat-foot": { title: "Flat Foot Surgery in London | Harley Street", description: "Discuss flat foot assessment and treatment options at the Harley Street Foot & Ankle Centre in London. Arrange an individual consultation with our team." },
-  "fillers-for-feet": { title: "Fillers for Feet in London | Harley Street Clinic", description: "Explore foot padding injections and assessment at our Harley Street clinic in London. Discuss suitability, alternatives and aftercare at consultation." },
-  "corn-removal": { title: "Corn Removal Surgery London | Harley Street", description: "Learn about surgical treatment for corns, including assessment and removal, at the Harley Street Foot & Ankle Centre in London." },
-  "toe-shortening": { title: "Toe Shortening Surgery London | Harley Street", description: "Explore toe shortening surgery, the procedure and recovery at the Harley Street Foot & Ankle Centre in London." },
-  "joined-toes": { title: "Joined Toe Surgery London | Webbed Toes", description: "Find out about surgery for joined or webbed toes (syndactyly), including toe separation, at our Harley Street clinic." },
-  "bunion-surgery": { title: "Bunion Surgery London | Harley Street", description: "Learn about bunion correction, treatment and recovery at the Harley Street Foot & Ankle Centre in London." },
-  "tailors-bunion": { title: "Tailor’s Bunion Surgery London | Bunionette", description: "Learn about Tailor’s bunion, or bunionette, and surgical correction of the little toe joint at our London clinic." },
-  "foot-narrowing": { title: "Foot Narrowing Surgery London | Harley Street", description: "Explore foot narrowing, sometimes called Cinderella surgery, and discuss suitability at our Harley Street clinic." },
-  "lumps-and-bumps": { title: "Foot Lumps and Bumps Treatment | London", description: "Discuss assessment and treatment of foot lumps and bumps, including when imaging may be needed, at our Harley Street clinic." },
-  "toe-deformities": { title: "Toe Deformity Correction London | Harley Street", description: "Learn about treatment for toe deformities, including hammertoes and mallet toes, at the Harley Street Foot & Ankle Centre." },
-  "curved-toe-correction": { title: "Curved Toe Correction London | Harley Street", description: "Explore assessment, non-surgical options and possible surgery for curved toes at our London foot surgery centre." },
-  "overlapping-toe": { title: "Overlapping Toes Treatment London | Harley Street", description: "Learn about assessment and treatment options for overlapping toes, from footwear advice to surgery where appropriate." },
-  "polydactyly": { title: "Polydactyly and Extra Toe Assessment | London", description: "Learn about assessment and potential surgical options for an extra toe (polydactyly) at our Harley Street clinic." },
-  "toe-tuft": { title: "Toe Tuft Consultation London | Harley Street", description: "Discuss concerns about the shape or prominence of a toe tip and explore treatment options at our Harley Street clinic." },
-  "toe-lengthening": { title: "Toe Lengthening Surgery London | Harley Street", description: "Learn about toe lengthening surgery for a short metatarsal (brachymetatarsia) at our London foot surgery centre." },
-  "ingrown-toenail": { title: "Ingrown Toenail Treatment London | Harley Street", description: "Find out about ingrown toenail assessment and removal options at the Harley Street Foot & Ankle Centre in London." },
+  "corn-removal": {
+    "title": "Corn Removal Surgery | Cosmetic Foot Surgery",
+    "description": "Permanent corn removal surgery at the Harley Street Foot & Ankle Centre. Expert treatment for painful corns."
+  },
+  "toe-shortening": {
+    "title": "Toe Shortening Surgery | Cosmetic Foot Surgery",
+    "description": "Expert toe shortening surgery at the Harley Street Foot & Ankle Centre. Correct overlong toes for better proportion and comfort."
+  },
+  "joined-toes": {
+    "title": "Joined Toes Surgery | Webbed Toe Correction Harley Street",
+    "description": "Expert joined toes (syndactyly) surgery at the Harley Street Foot & Ankle Centre."
+  },
+  "bunion-surgery": {
+    "title": "Bunion Surgery | Cosmetic Foot Surgery Harley Street",
+    "description": "Minimally invasive bunion correction at the Harley Street Foot & Ankle Centre. Fast recovery, expert care."
+  },
+  "tailors-bunion": {
+    "title": "Tailor's Bunion Surgery | Bunionette Correction Harley Street",
+    "description": "Expert Tailor's bunion (bunionette) correction at the Harley Street Foot & Ankle Centre, London."
+  },
+  "foot-narrowing": {
+    "title": "Foot Narrowing Surgery (Cinderella Surgery) | Harley Street",
+    "description": "Specialist foot narrowing (Cinderella surgery) at the Harley Street Foot & Ankle Centre. Achieve a slimmer foot profile."
+  },
+  "lumps-and-bumps": {
+    "title": "Foot Lumps & Bumps Removal | Harley Street",
+    "description": "Safe removal of foot lumps and bumps including ganglion cysts and bone spurs at the Harley Street Foot & Ankle Centre."
+  },
+  "toe-deformities": {
+    "title": "Toe Deformity Correction | Hammertoe Surgery Harley Street",
+    "description": "Expert correction of hammertoes, mallet toes, and other toe deformities at the Harley Street Foot & Ankle Centre."
+  },
+  "curved-toe-correction": {
+    "title": "Curved Toe Correction London | Harley Street",
+    "description": "Explore assessment, non-surgical options and possible surgery for curved toes at our London foot surgery centre."
+  },
+  "overlapping-toe": {
+    "title": "Overlapping Toes Treatment London | Harley Street",
+    "description": "Learn about assessment and treatment options for overlapping toes, from footwear advice to surgery where appropriate."
+  },
+  "toe-tuft": {
+    "title": "Toe Tuft Consultation London | Harley Street",
+    "description": "Discuss concerns about the shape or prominence of a toe tip and explore treatment options at our Harley Street clinic."
+  },
+  "toe-lengthening": {
+    "title": "Toe Lengthening Surgery | Brachymetatarsia Treatment Harley Street",
+    "description": "Expert toe lengthening surgery for brachymetatarsia at the Harley Street Foot & Ankle Centre."
+  },
+  "ingrown-toenail": {
+    "title": "Ingrown Toenail Removal | Harley Street Foot Surgeon",
+    "description": "Expert ingrown toenail removal at the Harley Street Foot & Ankle Centre. Fast, painless day-case procedure."
+  }
 };
 
 // One content source serves local previews and initial CMS records.
@@ -59,7 +90,7 @@ export const procedureTreatments = treatmentNavigation.map((entry, index) => {
   };
 });
 
-// Preserve the two existing procedures outside the requested navigation list.
+// Preserve existing procedures outside the navigation list.
 export const seedTreatments = [
   ...procedureTreatments,
   ...existingTreatments.filter((item) => !procedureTreatments.some((entry) => entry.id === item.id)).map((item) => ({ ...item, metaTitle: treatmentSeo[item.id]?.title || item.metaTitle, metaDescription: treatmentSeo[item.id]?.description || item.metaDescription })),

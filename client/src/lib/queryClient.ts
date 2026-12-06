@@ -1,6 +1,13 @@
 import { QueryClient, QueryFunction } from "@tanstack/react-query";
 import { isStaticPreview } from "./preview";
 import publicPreview from "@/data/public-preview.json";
+import { orderTreatments } from "@shared/treatment-navigation";
+
+// Fast Refresh can retain query observers with indefinitely cached settings.
+// Reload the preview when its saved content changes so the displayed copy updates.
+if (import.meta.hot && isStaticPreview) {
+  import.meta.hot.accept("@/data/public-preview.json", () => window.location.reload());
+}
 
 async function throwIfResNotOk(res: Response) {
   if (!res.ok) {
@@ -37,7 +44,9 @@ export const getQueryFn: <T>(options: {
         if (unauthorizedBehavior === "returnNull") return null;
         throw new Error("This feature needs the clinic backend and is unavailable in the preview.");
       }
-      const data = publicPreview[collection as keyof typeof publicPreview];
+      const data = collection === "treatments"
+        ? orderTreatments(publicPreview.treatments)
+        : publicPreview[collection as keyof typeof publicPreview];
       if (!id) return structuredClone(data);
       const item = Array.isArray(data) ? data.find((item) => String(item.id) === decodeURIComponent(id)) : undefined;
       if (!item) throw new Error("Page not found");
@@ -52,7 +61,10 @@ export const getQueryFn: <T>(options: {
     }
 
     await throwIfResNotOk(res);
-    return await res.json();
+    const data = await res.json();
+    return queryKey.length === 1 && queryKey[0] === "/api/treatments" && Array.isArray(data)
+      ? orderTreatments(data)
+      : data;
   };
 
 export const queryClient = new QueryClient({

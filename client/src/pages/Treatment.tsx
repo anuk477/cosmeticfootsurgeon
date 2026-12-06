@@ -1,5 +1,4 @@
 import { siteHtml, siteAsset } from "@/lib/preview";
-import { treatmentPageHeading, londonConsultationContent } from "@shared/site-seo";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { useRoute } from "wouter";
@@ -15,7 +14,7 @@ import { usePageMeta } from "@/hooks/use-page-meta";
 import { decodedPathSegment, pathSegment } from "@/lib/url";
 import { trackEvent } from "@/lib/analytics";
 import { procedureTreatments } from "@shared/treatment-content";
-import { getTreatmentImages } from "@shared/treatment-images";
+import { getTreatmentPageImages } from "@shared/treatment-images";
 import { useRef, useState } from "react";
 
 function ProcedureVideo({ src, label }: { src: string; label: string }) {
@@ -78,7 +77,7 @@ export default function Treatment() {
 
   if (!treatment) return <NotFound />;
 
-  const images = getTreatmentImages(treatment.id, treatment.images).map(siteAsset);
+  const images = getTreatmentPageImages(treatment.id, treatment.images).map(siteAsset);
   const tikTokProcedureVideo = treatment.id === "toe-lengthening"
     ? "7632672280807574806"
     : treatment.id === "foot-narrowing"
@@ -96,11 +95,9 @@ export default function Treatment() {
                 : undefined;
   const procedureVideo = treatment.id === "joined-toes"
       ? { src: "/treatments/joined-toes/webbed-toe-separation.mp4", label: "Webbed toe separation video" }
-      : treatment.id === "corn-removal"
-        ? { src: "/treatments/corn-removal/corn-removal.mp4", label: "Corn removal surgery video" }
-        : treatment.id === "bunion-surgery"
-          ? { src: "/treatments/bunion-surgery/bunion-surgery.mp4", label: "Bunion surgery video" }
-          : undefined;
+      : treatment.id === "toe-shortening"
+        ? { src: "/treatments/toe-shortening/toe-shortening-surgery.mp4", label: "Toe shortening surgery video" }
+        : undefined;
 
   const otherTreatments = allTreatments.filter((t: any) => t.id !== treatmentId).slice(0, 5);
 
@@ -113,7 +110,7 @@ export default function Treatment() {
             <Link href="/" className="inline-flex items-center text-sm text-muted-foreground hover:text-primary mb-6 transition-colors">
               <ArrowLeft className="w-4 h-4 mr-2" /> {settings.back_home_label || "Back to Home"}
             </Link>
-            <h1 className="break-words text-3xl sm:text-4xl md:text-5xl font-serif text-primary">{treatmentPageHeading(treatment.title)}</h1>
+            <h1 className="break-words text-3xl sm:text-4xl md:text-5xl font-serif text-primary">{treatment.title}</h1>
           </div>
         </div>
 
@@ -124,10 +121,6 @@ export default function Treatment() {
                 className="prose sm:prose-lg prose-slate max-w-none prose-headings:font-serif prose-headings:text-primary prose-a:text-primary hover:prose-a:text-primary/80"
                 dangerouslySetInnerHTML={{ __html: siteHtml(treatment.content) }}
               />
-
-              <div className="prose sm:prose-lg prose-slate mt-10 max-w-none prose-headings:font-serif prose-headings:text-primary prose-a:text-primary" dangerouslySetInnerHTML={{ __html: siteHtml(londonConsultationContent) }} />
-
-              <p className="mt-8 text-muted-foreground">Learn more about <Link href="/" className="text-primary underline">cosmetic foot surgery in London</Link>, <Link href="/about" className="text-primary underline">meet our team</Link> or <Link href="/contact" className="text-primary underline">arrange a consultation</Link>.</p>
 
               <TreatmentGallery images={images} title={treatment.title} treatmentId={treatment.id} />
 
@@ -153,9 +146,10 @@ export default function Treatment() {
                   {tikTokProcedureVideo ? (
                     <figure>
                       <iframe
-                        src={`https://www.tiktok.com/player/v1/${tikTokProcedureVideo}?autoplay=1&muted=1&loop=1&controls=1`}
+                        src={`https://www.tiktok.com/player/v1/${tikTokProcedureVideo}?autoplay=0&controls=1`}
                         title={`${treatment.title} surgery video`}
                         className="block aspect-[9/16] w-full border-0 bg-black"
+                        loading="eager"
                         allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
                         allowFullScreen
                         referrerPolicy="strict-origin-when-cross-origin"

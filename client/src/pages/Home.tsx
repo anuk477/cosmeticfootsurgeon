@@ -28,7 +28,6 @@ export default function Home() {
         <HomeContent section="introduction" />
         <ServicesGrid />
         <HomeContent section="care" />
-        <HomeContent section="faq" />
         <Testimonials />
         <SocialPosts />
       </main>

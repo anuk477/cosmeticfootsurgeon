@@ -1,18 +1,28 @@
 // Keep desktop and mobile navigation in the same order, even without the CMS.
-// Existing CMS IDs are preserved so published treatment links keep working.
+// Original treatment titles are preserved alongside the newer procedures.
 export const treatmentNavigation = [
-  { id: "corn-removal", title: "Corn Surgery" },
-  { id: "toe-shortening", title: "Toe Shortening" },
-  { id: "joined-toes", title: "Syndactyly – Joined Toes" },
+  { id: "corn-removal", title: "Corn Removal Surgery" },
+  { id: "toe-shortening", title: "Toe Shortening Surgery" },
+  { id: "joined-toes", title: "Joined Toes Surgery" },
   { id: "bunion-surgery", title: "Bunion Surgery" },
-  { id: "tailors-bunion", title: "Tailor’s Bunion" },
-  { id: "foot-narrowing", title: "Foot Narrowing" },
+  { id: "tailors-bunion", title: "Tailor's Bunion" },
+  { id: "foot-narrowing", title: "Foot Narrowing Surgery" },
   { id: "lumps-and-bumps", title: "Lumps & Bumps" },
-  { id: "toe-deformities", title: "Toe Deformity" },
+  { id: "toe-deformities", title: "Toe Deformities" },
   { id: "curved-toe-correction", title: "Curved Toe Correction" },
   { id: "overlapping-toe", title: "Overlapping Toes" },
-  { id: "polydactyly", title: "Polydactyly" },
   { id: "toe-tuft", title: "Toe Tuft" },
   { id: "toe-lengthening", title: "Toe Lengthening" },
-  { id: "ingrown-toenail", title: "Ingrown Toenails" },
+  { id: "ingrown-toenail", title: "Ingrown Toenail Removal" },
 ] as const;
+
+const treatmentOrder = new Map<string, number>(
+  treatmentNavigation.map((treatment, index) => [treatment.id, index]),
+);
+
+export function orderTreatments<T extends { id: string }>(treatments: readonly T[]): T[] {
+  return [...treatments].sort((a, b) =>
+    (treatmentOrder.get(a.id) ?? treatmentNavigation.length)
+    - (treatmentOrder.get(b.id) ?? treatmentNavigation.length),
+  );
+}

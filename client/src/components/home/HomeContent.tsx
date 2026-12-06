@@ -1,12 +1,12 @@
 import { siteHtml } from "@/lib/preview";
 import { useSiteSettings } from "@/hooks/use-settings";
-import { homeIntroduction, homeCareContent, homeFaqContent } from "@shared/home-content";
+import { homeIntroduction, homeCareContent } from "@shared/home-content";
 
-export function HomeContent({ section }: { section: "introduction" | "care" | "faq" }) {
+export function HomeContent({ section }: { section: "introduction" | "care" }) {
   const settings = useSiteSettings();
   const introduction = section === "introduction";
   // Clearing either CMS field intentionally hides that section.
-  const content = section === "faq" ? homeFaqContent : introduction
+  const content = introduction
     ? settings.home_introduction_content ?? homeIntroduction
     : settings.home_care_content ?? homeCareContent;
 
@@ -16,7 +16,7 @@ export function HomeContent({ section }: { section: "introduction" | "care" | "f
     <section
       className={`py-12 md:py-14 ${introduction ? "bg-background" : "bg-secondary/30"}`}
       data-testid={`section-home-${section}`}
-      aria-label={section === "faq" ? "Frequently asked questions" : introduction ? "Our specialist centre" : "Our approach to surgery"}
+      aria-label={introduction ? "Our specialist centre" : "Our approach to surgery"}
     >
       <div className="mx-auto w-full max-w-7xl px-4 md:px-8">
         <div

@@ -10,12 +10,12 @@ import { homeSeo } from "@shared/home-content";
 export function Hero() {
   const settings = useSiteSettings();
 
-  const badge = settings.home_hero_badge || "Harley Street, London";
+  const badge = settings.home_hero_badge || "The UK’s Premier Centre";
   const title = settings.home_hero_title || homeSeo.heading;
   const subtitle =
     settings.home_hero_subtitle ||
     homeSeo.subtitle;
-  const primaryCta = settings.home_cta_text || "Book a Consultation";
+  const primaryCta = settings.home_cta_text || "Book Free Consultation";
   const secondaryCta = settings.home_cta_secondary || "View Treatments";
 
   const lines = title.split("\n").filter((l) => l.trim() !== "");

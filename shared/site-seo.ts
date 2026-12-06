@@ -1,31 +1,24 @@
+// Original page copy; booking-page defaults are deliberately preserved.
 export const pageSeo = {
-  site: {
-    title: "Foot Surgery in London | Cosmetic Foot Surgery",
-    description: "Explore cosmetic foot surgery and foot surgery in London at the Harley Street Foot & Ankle Centre. Meet Mr Jason Hargrave and arrange a consultation.",
+  "site": {
+    "title": "Cosmetic Foot Surgery | Harley Street Foot & Ankle Centre",
+    "description": "The UK's premier cosmetic foot surgery centre on Harley Street, London. Expert care from Mr Jason Hargrave, Consultant Podiatric Surgeon."
   },
-  about: {
-    title: "Our London Foot Surgery Team | Mr Jason Hargrave",
-    description: "Meet Mr Jason Hargrave and the team providing cosmetic foot surgery in London. Read about their experience, anaesthetic care and patient support.",
-    intro: "Meet the team at the Harley Street Foot & Ankle Centre, providing cosmetic and functional foot surgery in London.",
+  "about": {
+    "title": "About Mr Jason Hargrave | Cosmetic Foot Surgery Harley Street",
+    "description": "Learn about Mr Jason Hargrave and the Harley Street Foot & Ankle Centre — the UK's leading cosmetic foot surgery specialists.",
+    "intro": "The UK's premier Cosmetic Foot Surgery Centre, pioneering aesthetic foot procedures for over 20 years."
   },
-  contact: {
-    title: "Foot Surgery Consultation in London | Contact Our Clinic",
-    description: "Arrange a consultation for cosmetic foot surgery in London. Contact the Harley Street Foot & Ankle Centre at 25 Harley Street or call 0207 870 1076.",
-    intro: "Contact our Harley Street clinic to discuss cosmetic foot surgery in London, request an appointment or ask about your treatment options.",
+  "contact": {
+    "title": "Foot Surgery Consultation in London | Contact Our Clinic",
+    "description": "Arrange a consultation for cosmetic foot surgery in London. Contact the Harley Street Foot & Ankle Centre at 25 Harley Street or call 0207 870 1076.",
+    "intro": "Contact our Harley Street clinic to discuss cosmetic foot surgery in London, request an appointment or ask about your treatment options."
   },
-  videos: {
-    title: "Foot Surgery Videos | Cosmetic Foot Surgery London",
-    description: "Watch videos from our London foot surgery team covering cosmetic foot surgery, toe correction and bunion procedures. Explore treatments and consultation options.",
-    intro: "Watch our London team discuss cosmetic foot surgery, procedures and patient experiences.",
-  },
+  "videos": {
+    "title": "Videos | Cosmetic Foot Surgery Harley Street",
+    "description": "Watch Mr Jason Hargrave discuss cosmetic foot surgery procedures, patient journeys and results at the Harley Street Foot & Ankle Centre.",
+    "intro": "Watch Mr Hargrave discuss our procedures, patient journeys and results."
+  }
 };
 
-export const clinicFooterText = "Cosmetic and functional foot surgery in London at the Harley Street Foot & Ankle Centre, led by Consultant Podiatric Surgeon Mr Jason Hargrave.";
-
-export function treatmentPageHeading(title: string): string {
-  return /\bLondon\b/i.test(title) ? title : `${title} in London`;
-}
-
-export const londonConsultationContent = `<h2>Foot surgery consultations in London</h2>
-<p>Our consultations take place at the Harley Street Foot &amp; Ankle Centre, 25 Harley Street, London, W1G 9QW. Your appointment is an opportunity to discuss your concerns, foot function, footwear difficulties and what you hope treatment will achieve.</p>
-<p><a href="/about">Meet our foot surgery team</a>, explore <a href="/">cosmetic foot surgery in London</a> or <a href="/contact">contact the clinic to arrange a consultation</a>. Suitability, alternatives, costs and recovery are discussed individually before deciding on treatment.</p>`;
+export const clinicFooterText = "The UK's first and longest-established specialist centre for aesthetic foot surgery. Pioneering techniques for confident results.";

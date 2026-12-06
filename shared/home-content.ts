@@ -1,44 +1,33 @@
-// Shared homepage defaults keep the visible page and server-rendered SEO copy aligned.
+// Original website copy, shared by the page and CMS defaults.
 export const homeSeo = {
-  title: "Foot Surgery in London | Cosmetic Foot Surgery",
-  description: "Explore cosmetic foot surgery and foot surgery in London with Mr Jason Hargrave on Harley Street. Discover treatments, consultation options and recovery information.",
-  heading: "Cosmetic Foot Surgery\nin London",
-  subtitle: "Specialist cosmetic and functional foot surgery at the Harley Street Foot & Ankle Centre. Discuss toe shortening, bunion correction and joined toe surgery with Consultant Podiatric Surgeon Mr Jason Hargrave.",
-  proceduresHeading: "Cosmetic foot surgery treatments",
+  "title": "Cosmetic Foot Surgery | Harley Street Foot & Ankle Centre, London",
+  "description": "The UK's first and longest-established cosmetic foot surgery centre. Expert procedures including bunion correction, toe shortening, and Cinderella surgery.",
+  "heading": "Expert Cosmetic\nFoot Surgery",
+  "subtitle": "Pioneering aesthetic foot procedures for over 20 years. Regain your confidence with the UK's most experienced specialists.",
+  "proceduresHeading": "Specialist Procedures"
 };
 
+// Homepage copy supplied by the centre. These defaults seed editable CMS fields.
 export const homeIntroduction = `
-<h2>Foot surgery in London: cosmetic and functional care</h2>
-<p>Cosmetic foot surgery addresses concerns about the appearance of the feet alongside comfort, function and footwear difficulties. Our London foot surgery clinic is based at 25 Harley Street, W1G 9QW. At your consultation, we assess your concerns and discuss whether an operation is appropriate for you.</p>
-<p>Our centre has helped pioneer procedures including <a href="/treatment/toe-shortening">toe shortening surgery</a>. Other commonly requested treatments include <a href="/treatment/bunion-surgery">bunion surgery</a>, <a href="/treatment/corn-removal">corn surgery</a> and <a href="/treatment/joined-toes">separation of joined or webbed toes (syndactyly)</a>.</p>
-<h2>Meet your consultant podiatric surgeon</h2>
-<p>Mr Jason Hargrave is our lead Consultant Podiatric Surgeon. His experience includes leading NHS foot surgery services before moving into full-time independent practice. Our approach considers the structure and function of the foot as well as its appearance.</p>
-<p><a href="/about">Meet our team</a> or <a href="/contact">arrange a cosmetic foot surgery consultation</a> to discuss your goals, symptoms and treatment options.</p>
+<h2>25 Harley Street, Outpatient Centre</h2>
+<p>Our specialist centre is the first and longest-established cosmetic foot surgery unit in the UK.</p>
+<p>Many of the procedures we use were pioneered in our centre and surgeries that were previously unable to be offered in the UK such as toe-shortening, toe tucks and toe separation for webbed toes, were initiated by the pioneering work of our consultant specialist.</p>
+<h2>The UK’s premier Cosmetic Foot Surgery Centre</h2>
+<p>As the UK’s busiest cosmetic foot surgery clinic, we have carried out over 25,000 procedures, attracting patients from across the world. There is an increased demand for cosmetic surgery in the UK, which now includes the foot. Our most popular procedures include toe-shortening, bunion corrective surgery, corn removal surgery and toe-separation for joined or webbed toes.</p>
 `.trim();
 
 export const homeCareContent = `
-<h2>An individual approach to cosmetic foot surgery</h2>
-<p>Concerns about toe length, joined toes or foot shape can affect confidence and make finding comfortable footwear difficult. Your consultation is an opportunity to explain what bothers you, how it affects daily life and what you hope treatment will achieve.</p>
-<p>We aim for a natural appearance while considering comfort and foot function. Your surgeon will discuss suitable options, including non-surgical care where appropriate, the limitations of treatment and the risks of an operation.</p>
-<h2>Day-case foot surgery and anaesthetic options</h2>
-<p>Many foot procedures can be performed as day-case surgery under local anaesthetic. Sedation or general anaesthetic may be considered depending on the procedure and your individual circumstances. The appropriate approach will be discussed during assessment.</p>
-<h2>Planning foot surgery in London and your recovery</h2>
-<p>Our Harley Street outpatient centre provides initial assessments and follow-up appointments. Imaging such as X-rays or scans may be arranged where needed. The centre also describes surgical facilities at the Weymouth Hospital in central London and the Foot &amp; Ankle Centre in Chingford.</p>
-<p>Recovery varies between procedures and patients. Before deciding on surgery, discuss dressings, walking restrictions, time away from work, returning to shoes and follow-up care with your surgeon. <a href="/contact">Contact the clinic</a> for an individual assessment and information about the proposed treatment.</p>
-`.trim();
-
-export const homeFaqContent = `
-<h2>Foot surgery in London: your questions</h2>
-<h3>Where can I arrange a foot surgery consultation in London?</h3>
-<p>Contact the Harley Street Foot &amp; Ankle Centre at 25 Harley Street, London, W1G 9QW. <a href="/contact">Find our contact details and request a consultation</a> with our team.</p>
-<h3>What can cosmetic foot surgery address?</h3>
-<p>Treatments can address concerns such as long toes, bunions, corns and joined toes. The appropriate procedure depends on the anatomy of your foot, any symptoms and your goals. Explore the treatment pages above before discussing your options at consultation.</p>
-<h3>Am I suitable for cosmetic foot surgery?</h3>
-<p>Suitability is assessed individually. Your surgeon will consider your foot structure, medical history, symptoms and expectations, and explain the benefits, risks and alternatives before you decide.</p>
-<h3>Can foot surgery be performed under local anaesthetic?</h3>
-<p>Many procedures can be carried out as day cases under local anaesthetic. Your surgeon will explain which anaesthetic options are appropriate for your planned treatment.</p>
-<h3>How long does recovery take?</h3>
-<p>There is no single recovery time for every foot operation. Your treatment plan will explain when you can walk, return to work and wear regular footwear, as well as any restrictions and follow-up appointments.</p>
-<h3>How much does cosmetic foot surgery cost?</h3>
-<p>Costs depend on the procedure, anaesthetic and care required. <a href="/contact">Contact the clinic</a> to arrange an assessment and request a quotation for your proposed treatment.</p>
+<h2>Advancement In Surgery Techniques</h2>
+<p>In recent years, there has been much advancement in foot surgery techniques; including newer and safer implants, which allow for a quicker recovery and return to work following surgery.</p>
+<p>Our Centre is at the forefront for using these safer technologies from around the world, to improve the patient journey and reduce the risks of a poor outcome.</p>
+<p>Foot surgery is a highly complex field and requires a comprehensive understanding of biomechanical function and anatomy. In the field of podiatry this is taught right through from undergraduate to post-graduate level and is a core part of the 11 years of podiatric surgical training. No other specialty in foot surgery has as much specialist training in the foot and surgery as we have in podiatry.</p>
+<h2>The Aesthetic Approach</h2>
+<p>Nearly every patient we see is embarrassed about their feet, avoids wearing open-toed shoes and even avoids showing their partners their feet. Routine things such as going on holiday or taking the kids swimming, becomes a nightmare for these people. Nothing gives us more pleasure then to see these patients in follow-up wearing their new sandals!</p>
+<p>Traditional foot surgery training was taught to concentrate on function only, there was no consideration for aesthetic or cosmetic techniques. Our clinic started the cosmetic approach in the UK as we feel combining cosmesis and aesthetic considerations with function was easily achievable.</p>
+<p>Many conditions such as webbed toes (syndactyly) and toe length issues have previously been largely ignored. These deformities are also usually uncomfortable, causing shoe-fitting problems and psychological stress and low self-esteem for patients.</p>
+<p>Our surgery is designed to make the feet look as normal as possible.</p>
+<h2>Day Case Surgery Under Local Anaesthetic</h2>
+<p>Podiatric surgery in the UK has pioneered new techniques in anaesthesia, which allows complex surgery on the foot to be safely undertaken under a local anaesthetic – as an awake procedure. 95% of our patients choose this approach as it is also more cost-effective. We can also provide oral sedation with local anaesthetic. We do also provide surgery under intravenous sedation and full general anaesthetic at The Weymouth Hospital in Weymouth Street off Harley Street in the West End of London.</p>
+<p>Our lead Consultant, has over 40-years’ experience within the specialist field of podiatry; and over 30-years’ experience in foot and ankle surgery. He worked in the NHS for 26 years and 16-years as lead consultant in four NHS foot surgery centres, before working full-time in the independent sector.</p>
+<p>Our outpatient centre is on the world-famous Harley Street in the West End, where we see for your initial assessment and follow-ups. We also provide all imaging techniques including x-rays, ultrasound, MRI and CT scans. Foot surgery is carried out at the luxurious Weymouth Hospital off Harley Street and also at our Foot &amp; Ankle Centre in Chingford north London. Our aim is to care for you to the highest possible standard and listen to your needs as well as ensuring you are given the correct support and advice to aid the best results.</p>
 `.trim();

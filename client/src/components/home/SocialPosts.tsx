@@ -18,7 +18,7 @@ function PostCard({ post, position }: { post: SocialPost; position: number }) {
           title={`${platform} post ${position} from Cosmetic Foot Surgery`}
           className="h-[580px] w-full border-0"
           loading="eager"
-          allow="encrypted-media; fullscreen; picture-in-picture"
+          allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
           allowFullScreen
           referrerPolicy="strict-origin-when-cross-origin"
         />

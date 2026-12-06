@@ -1,6 +1,5 @@
-import { siteHtml } from "@/lib/preview";
 import { ConsentGate } from "@/components/CookieConsent";
-import { pageSeo, londonConsultationContent } from "@shared/site-seo";
+import { pageSeo } from "@shared/site-seo";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { motion } from "framer-motion";
@@ -129,7 +128,6 @@ export default function Videos() {
             )}
           </div>
         </section>
-        <section className="container mx-auto px-4 pb-16 md:px-6"><div className="prose prose-lg prose-slate mx-auto max-w-4xl prose-headings:font-serif prose-headings:text-primary prose-a:text-primary" dangerouslySetInnerHTML={{ __html: siteHtml(londonConsultationContent) }} /></section>
       </main>
       <Footer />
     </div>

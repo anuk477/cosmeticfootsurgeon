@@ -148,33 +148,6 @@ export const treatments = [
     `
   },
   {
-    id: "flat-foot",
-    title: "Flat Foot Surgery",
-    shortDescription: "Correction for painful flat feet using minimally invasive techniques.",
-    content: `
-      <h2>Flat Foot Surgery</h2>
-      <p>For painful flatfoot where foot orthotics (insoles) have been unsuccessful, corrective surgery can be performed. In our centre we offer the keyhole flatfoot surgery technique using the Hyprocure stent. This removes the need for painful, major open bone and joint surgery traditionally used to correct this condition. The surgery can also be safely undertaken under a local anaesthetic.</p>
-      
-      <h3>The Hyprocure Stent – keyhole surgery</h3>
-      <p>The Hyprocure procedure is a minimally invasive surgery, with a total surgery time of approximately 15-20 minutes, through a small incision below the outside ankle bone. Patients can be back to normal walking within a few weeks.</p>
-      
-      <p>The small titanium stent is inserted into the sinus tarsi, correcting the flat foot at its root by keeping the sinus tarsi in a stable open position. This stops your ankle bone from sliding forward over your heel bone, which causes the foot to collapse down.</p>
-    `
-  },
-  {
-    id: "fillers-for-feet",
-    title: "Fillers for Feet",
-    shortDescription: "Restore natural padding to painful pressure areas.",
-    content: `
-      <h2>Fillers For Feet</h2>
-      <p>Certain foot conditions where the natural padding of the feet has thinned and caused painful pressure areas, can be plumped up using modern and safe fillers. The injections provide internal padding at that point of pressure underneath the balls of the feet.</p>
-      
-      <p>Many patients have soreness and or callouses and corns on the ball of the foot. This can be due to wearing high fashionable shoes for long periods. Also after forty, the tissues that provide natural padding under the balls (joints) of the feet, can become thinned -- called tissue atrophy. On the foot this can feel like walking on stones or marbles!</p>
-      
-      <p>We therefore recommend Restylane injections. Restylane is a crystal clear gel that is injected under the skin in small amounts to restore volume and structure. It is based on hyaluronic acid, similar to the body's own hyaluronic acid that diminishes as we age.</p>
-    `
-  },
-  {
     id: "toe-lengthening",
     title: "Toe Lengthening",
     shortDescription: "Correction for brachymetatarsia (short toe) conditions.",

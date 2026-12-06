@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect, useRef } from "react";
+import { useState, useCallback, useEffect } from "react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { ChevronLeft, ChevronRight, X, Maximize2 } from "lucide-react";
 import { useSiteSettings } from "@/hooks/use-settings";
@@ -14,7 +14,6 @@ export function TreatmentGallery({
   treatmentId: string;
 }) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
-  const galleryRef = useRef<HTMLDivElement>(null);
   const settings = useSiteSettings();
 
   const close = useCallback(() => setOpenIndex(null), []);
@@ -50,14 +49,7 @@ export function TreatmentGallery({
         ).replace("{treatment}", title.toLowerCase())}
       </p>
 
-      {images.length > 1 && <div className="mb-4 flex items-center justify-between gap-3">
-        <span className="text-sm text-muted-foreground">Scroll to explore {images.length} photos</span>
-        <div className="flex gap-2">
-          <button type="button" aria-label="Scroll gallery left" onClick={() => galleryRef.current?.scrollBy({ left: -300, behavior: "smooth" })} className="flex h-11 w-11 items-center justify-center rounded-full border border-border bg-white text-primary hover:bg-secondary focus-visible:outline focus-visible:outline-2"><ChevronLeft size={20} /></button>
-          <button type="button" aria-label="Scroll gallery right" onClick={() => galleryRef.current?.scrollBy({ left: 300, behavior: "smooth" })} className="flex h-11 w-11 items-center justify-center rounded-full border border-border bg-white text-primary hover:bg-secondary focus-visible:outline focus-visible:outline-2"><ChevronRight size={20} /></button>
-        </div>
-      </div>}
-      <div ref={galleryRef} className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3" aria-label={`${title} photo gallery`}>
+      <div className="grid grid-cols-1 min-[400px]:grid-cols-2 md:grid-cols-3 gap-4" aria-label={`${title} photo gallery`}>
         {images.map((src, i) => (
           <button
             key={`${src}-${i}`}
@@ -67,7 +59,7 @@ export function TreatmentGallery({
               setOpenIndex(i);
             }}
             data-testid={`button-gallery-image-${i}`}
-            className="group relative aspect-square w-[min(80%,280px)] shrink-0 snap-start overflow-hidden rounded-xl border border-border bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+            className="group relative aspect-square w-full min-w-0 overflow-hidden rounded-xl border border-border bg-slate-100 transition-shadow hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
           >
             <img
               src={src}

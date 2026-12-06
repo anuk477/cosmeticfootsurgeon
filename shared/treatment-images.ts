@@ -1,3 +1,5 @@
+import { originalTreatmentImages } from "./original-treatment-images";
+
 export const featuredTreatmentImages: Record<string, string[]> = {
   "ingrown-toenail": [
     "/treatments/ingrown-toenail/ingrown-toe-nail.jpg"
@@ -35,11 +37,6 @@ export const featuredTreatmentImages: Record<string, string[]> = {
 
 // Selected treatment photos, shared by the CMS, local site and static preview.
 export const treatmentImages: Record<string, string[]> = {
-  "flat-foot": [
-    "/treatments/flat-foot/flat-foot-1.jpg",
-    "/treatments/flat-foot/flat-foot-2.jpg",
-    "/treatments/flat-foot/flat-foot-3.jpg"
-  ],
   "ingrown-toenail": [
     "/treatments/ingrown-toenail/ingrown-toe-nail.jpg",
     "/treatments/toe-tuft/gallery-54-cleaned.png"
@@ -129,4 +126,10 @@ export const treatmentImages: Record<string, string[]> = {
 
 export function getTreatmentImages(id: string, images: string[] = []): string[] {
   return Array.from(new Set([...(treatmentImages[id] ?? []), ...images]));
+}
+
+// Restore the original procedure galleries without changing homepage cards or
+// the content of newer procedures absent from the original website.
+export function getTreatmentPageImages(id: string, images: string[] = []): string[] {
+  return originalTreatmentImages[id] ?? getTreatmentImages(id, images);
 }
