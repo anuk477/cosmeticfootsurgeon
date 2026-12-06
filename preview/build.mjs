@@ -3,7 +3,7 @@ import { readFile, writeFile, mkdir } from "node:fs/promises";
 import path from "node:path";
 
 process.env.VITE_STATIC_PREVIEW = "true";
-const base = "/cosmeticfootsurgery/";
+const base = `/${process.env.GITHUB_REPOSITORY?.split("/")[1] || "cosmeticfootsurgeon"}/`;
 await build({ base });
 const output = path.resolve("dist/public");
 const data = JSON.parse(await readFile("client/src/data/public-preview.json", "utf8"));

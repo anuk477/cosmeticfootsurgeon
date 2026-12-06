@@ -1,6 +1,6 @@
 # GitHub Pages preview
 
-Preview URL: https://anuk477.github.io/cosmeticfootsurgery/
+Preview URL: https://anuk477.github.io/cosmeticfootsurgeon/
 
 GitHub Actions builds and publishes the frontend when `main` changes. The build checks out Git LFS media, runs `npm ci` and `npm run build:pages`, and publishes `dist/public`.
 
