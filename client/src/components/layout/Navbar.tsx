@@ -77,8 +77,6 @@ export function Navbar() {
   }, []);
 
   const midPoint = Math.ceil(treatments.length / 2);
-  const leftCol = treatments.slice(0, midPoint);
-  const rightCol = treatments.slice(midPoint);
 
   return (
     <nav
@@ -122,21 +120,16 @@ export function Navbar() {
                   {treatmentsLabel}
                 </NavigationMenuTrigger>
                 <NavigationMenuContent>
-                  <div className="grid grid-cols-2 gap-3 p-4 w-[600px] max-h-[calc(100dvh-7rem)] overflow-y-auto bg-white">
-                    <div className="space-y-1">
-                      {leftCol.map((t: any) => (
-                        <ListItem key={t.id} title={t.title} href={`/treatment/${pathSegment(t.id)}`}>
-                          {t.shortDescription}
-                        </ListItem>
-                      ))}
-                    </div>
-                    <div className="space-y-1">
-                      {rightCol.map((t: any) => (
-                        <ListItem key={t.id} title={t.title} href={`/treatment/${pathSegment(t.id)}`}>
-                          {t.shortDescription}
-                        </ListItem>
-                      ))}
-                    </div>
+                  <div
+                    className="grid w-[720px] max-w-[calc(100vw-2rem)] grid-flow-col grid-cols-2 gap-x-4 gap-y-1 p-3 max-h-[calc(100dvh-7rem)] overflow-y-auto bg-white"
+                    style={{ gridTemplateRows: `repeat(${midPoint}, auto)` }}
+                    data-testid="treatment-dropdown"
+                  >
+                    {treatments.map((t) => (
+                      <ListItem key={t.id} title={t.title} href={`/treatment/${pathSegment(t.id)}`}>
+                        {t.shortDescription}
+                      </ListItem>
+                    ))}
                   </div>
                 </NavigationMenuContent>
               </NavigationMenuItem>
@@ -267,11 +260,11 @@ const ListItem = React.forwardRef<
 >(({ className, title, children, href }, ref) => (
   <NavigationMenuLink asChild>
   <Link href={href} className={cn(
-    "block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground",
+    "block min-w-0 select-none space-y-1 rounded-md p-2.5 no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary",
     className
   )}>
-    <div ref={ref} className="text-sm font-medium leading-snug">{title}</div>
-    {children && <p className="whitespace-normal break-words text-xs leading-snug text-muted-foreground">{children}</p>}
+    <div ref={ref} className="text-sm font-medium leading-5">{title}</div>
+    {children && <p className="whitespace-normal break-words text-xs leading-4 text-muted-foreground">{children}</p>}
   </Link>
   </NavigationMenuLink>
 ))
