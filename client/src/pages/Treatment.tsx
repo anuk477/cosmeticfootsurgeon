@@ -7,7 +7,6 @@ import NotFound from "@/pages/not-found";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { ArrowLeft, Pause, Play } from "lucide-react";
-import feetImage from "@/assets/feet-aesthetic.png";
 import { TreatmentGallery } from "@/components/TreatmentGallery";
 import { useSiteSettings } from "@/hooks/use-settings";
 import { usePageMeta } from "@/hooks/use-page-meta";
@@ -142,6 +141,7 @@ export default function Treatment() {
 
             <div className="min-w-0 space-y-8">
               <div className="lg:sticky lg:top-24">
+                {(procedureVideo || tikTokProcedureVideo || images[0]) && (
                 <div className={procedureVideo || tikTokProcedureVideo ? "mx-auto mb-6 w-full max-w-[280px] overflow-hidden rounded-xl border border-border shadow-sm" : "mb-6 overflow-hidden rounded-xl border border-border shadow-sm"}>
                   {tikTokProcedureVideo ? (
                     <figure>
@@ -161,9 +161,10 @@ export default function Treatment() {
                   ) : procedureVideo ? (
                     <ProcedureVideo key={procedureVideo.src} {...procedureVideo} />
                   ) : (
-                    <img src={feetImage} alt="Treatment Aesthetic" className="w-full h-auto object-contain aspect-[4/3]" />
+                    <img src={images[0]} alt={`${treatment.title} — patient result`} className="w-full h-auto object-contain aspect-[4/3]" data-testid="image-treatment-sidebar" />
                   )}
                 </div>
+                )}
 
                 {otherTreatments.length > 0 && (
                   <div className="bg-white p-6 rounded-xl border border-border shadow-sm">
