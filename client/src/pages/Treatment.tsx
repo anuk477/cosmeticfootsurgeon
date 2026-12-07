@@ -161,7 +161,7 @@ export default function Treatment() {
                   ) : procedureVideo ? (
                     <ProcedureVideo key={procedureVideo.src} {...procedureVideo} />
                   ) : (
-                    <img src={images[0] || feetImage} alt={`${treatment.title} — procedure photograph`} className="w-full h-auto object-contain aspect-[4/3]" />
+                    <img src={feetImage} alt="Treatment Aesthetic" className="w-full h-auto object-contain aspect-[4/3]" />
                   )}
                 </div>
 

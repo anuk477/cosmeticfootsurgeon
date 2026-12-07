@@ -16,7 +16,7 @@ export type SocialPost = { platform: SocialPlatform; id: string; url: string; em
 export const selectedTikToks = [
   "https://www.tiktok.com/@cosmeticfootsurgery/video/7566688650293939478",
   "https://www.tiktok.com/@cosmeticfootsurgery/video/7548017278843931926",
-  "https://www.tiktok.com/@cosmeticfootsurgery/video/7559665116581498134",
+  "https://www.tiktok.com/@cosmeticfootsurgery/video/7686141224390053142",
   "https://www.tiktok.com/@cosmeticfootsurgery/video/7685773896133479702",
 ].join("\n");
 
