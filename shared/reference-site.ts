@@ -1,5 +1,5 @@
 // Public content synchronized from https://surgeon.leonardjamesproperty.co.uk/.
-// Polydactyly is excluded; existing page IDs and the requested treatment order are retained.
+// Existing page IDs and the requested treatment order are retained.
 
 export const referenceSiteSettings: Record<string, string> = {
   "about_content": "<p>Mr Jason Hargrave is a Consultant Podiatric Surgeon with over 26 years of experience in cosmetic and corrective foot surgery. He is recognised as a pioneer in the field, having performed over 20,000 foot operations and developed many of the techniques now used widely across the UK.</p><p>Our specialist centre on Harley Street provides a full range of aesthetic and functional foot procedures in a discreet, private setting. We pride ourselves on delivering outstanding outcomes with minimal recovery times.</p>",
@@ -354,6 +354,23 @@ export const referenceTreatments = [
     "updatedAt": "2026-09-17T07:33:46.088Z"
   },
   {
+    "id": "polydactyly",
+    "title": "Polydactyly correction",
+    "shortDescription": "Surgery to correct extra digits",
+    "content": "<p>Polydactyly is a congenital condition in which a person is born with more than the normal number of toes (more than five toes on a foot).</p><p>The extra digits can look normal or abnormal and can be joined to the other toe or toes - polysyndactyl.</p><p>Here are some examples we have undertaken:</p><p></p><p></p><p></p><p></p><p></p>",
+    "metaTitle": "",
+    "metaDescription": "",
+    "images": [
+      "/reference-media/6f3b443f451a99cd8af83b9d.jpg",
+      "/reference-media/cd272014517d5771a64e6c35.jpg",
+      "/reference-media/c9c7f229a1872bc4abb87523.jpg",
+      "/reference-media/584fff3de32c1928eaaaec44.jpg",
+      "/reference-media/e29ff03a21f2dbf8d701fa15.jpg"
+    ],
+    "displayOrder": 11,
+    "updatedAt": "2026-09-07T11:19:47.896Z"
+  },
+  {
     "id": "toe-tuft",
     "title": "Tufted big toe - toe plasty",
     "shortDescription": "Surgery (toe plasty) to the end of the big toe for tufting or enlargment of the toe end.  Usually the nail is deformed and growing into the toe end.",
@@ -372,7 +389,7 @@ export const referenceTreatments = [
       "/reference-media/fc3325f5a77468dc7b6e0ab4.jpg",
       "/reference-media/44a7a3a8ab9e00056ff136aa.jpg"
     ],
-    "displayOrder": 11,
+    "displayOrder": 12,
     "updatedAt": "2026-09-17T07:54:15.672Z"
   },
   {
@@ -393,7 +410,7 @@ export const referenceTreatments = [
       "/reference-media/645b464eed505aa61eef0ecd.jpg",
       "/reference-media/594016b90db77a1587b00ac9.jpg"
     ],
-    "displayOrder": 12,
+    "displayOrder": 13,
     "updatedAt": "2026-09-10T10:40:31.375Z"
   },
   {
@@ -407,7 +424,7 @@ export const referenceTreatments = [
       "/reference-media/5a9e3158e080366cf099d7c4.jpg",
       "/reference-media/01a60628f11a38110a534ac9.jpg"
     ],
-    "displayOrder": 13,
+    "displayOrder": 14,
     "updatedAt": "2026-09-10T10:51:38.845Z"
   }
 ];

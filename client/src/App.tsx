@@ -76,7 +76,6 @@ function Router() {
         <Route path="/contact" component={Contact} />
         <Route path="/treatment/flat-foot" component={NotFound} />
         <Route path="/treatment/fillers-for-feet" component={NotFound} />
-        <Route path="/treatment/polydactyly" component={NotFound} />
         <Route path="/treatment/:id" component={Treatment} />
 
         <Route path="/admin/login" component={AdminLogin} />

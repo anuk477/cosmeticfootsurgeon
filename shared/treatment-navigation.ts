@@ -11,6 +11,7 @@ export const treatmentNavigation = [
   { id: "toe-deformities", title: "Toe Deformities" },
   { id: "curved-toe-correction", title: "Curved toe correction - clinodactyly deformity" },
   { id: "overlapping-toe", title: "Overriding or overlapping 5th (little) toes" },
+  { id: "polydactyly", title: "Polydactyly correction" },
   { id: "toe-tuft", title: "Tufted big toe - toe plasty" },
   { id: "toe-lengthening", title: "Toe Lengthening" },
   { id: "ingrown-toenail", title: "Ingrown Toenail Removal" },
