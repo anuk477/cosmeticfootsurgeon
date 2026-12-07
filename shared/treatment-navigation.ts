@@ -17,6 +17,28 @@ export const treatmentNavigation = [
   { id: "ingrown-toenail", title: "Ingrown Toenail Removal" },
 ] as const;
 
+// The reference site's dropdown order is separate from the homepage procedure order.
+export const treatmentDropdownNavigation = [
+  "curved-toe-correction",
+  "polydactyly",
+  "toe-tuft",
+  "overlapping-toe",
+  "toe-shortening",
+  "bunion-surgery",
+  "foot-narrowing",
+  "corn-removal",
+  "joined-toes",
+  "toe-deformities",
+  "lumps-and-bumps",
+  "ingrown-toenail",
+  "toe-lengthening",
+  "tailors-bunion",
+].map((id) => {
+  const treatment = treatmentNavigation.find((item) => item.id === id);
+  if (!treatment) throw new Error(`Missing dropdown treatment: ${id}`);
+  return treatment;
+});
+
 const treatmentOrder = new Map<string, number>(
   treatmentNavigation.map((treatment, index) => [treatment.id, index]),
 );

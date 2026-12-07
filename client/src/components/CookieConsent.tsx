@@ -104,14 +104,14 @@ export function CookieConsentProvider({ children }: { children: ReactNode }) {
               <h2 id="cookie-banner-title" className="font-serif text-xl text-primary">Your privacy, your choice</h2>
             </div>
             <p className="mt-2 max-w-4xl text-sm leading-relaxed text-foreground">
-              We use essential storage to keep the site working and remember your choice. These controls cover YouTube, Google Maps, translation and analytics, which stay off until you allow them. TikTok and Instagram load automatically, independently of these choices, and may use their own cookies and receive information about your visit.
+              We use essential storage to keep the site working and remember your choice. These controls cover YouTube, Google Maps, translation and analytics, which stay off until you allow them.
               {" "}<Link href="/privacy-policy" className="font-medium text-primary underline underline-offset-4">Privacy &amp; cookie information</Link>.
             </p>
             {customising && (
               <fieldset className="mt-4 grid gap-3 rounded-lg border border-primary/15 bg-white/60 p-4 text-sm md:grid-cols-3">
                 <legend className="px-1 font-semibold text-primary">Optional preferences</legend>
                 {([
-                  ["media", "YouTube & maps", "YouTube videos and Google Maps. TikTok and Instagram load independently."],
+                  ["media", "YouTube & maps", "YouTube videos and Google Maps."],
                   ["translation", "Translation", "Google Translate and your language preference."],
                   ["analytics", "Analytics", "Optional measurement of website use; no health details."],
                 ] as const).map(([key, label, description]) => (

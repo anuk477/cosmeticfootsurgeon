@@ -20,7 +20,7 @@ import React from "react";
 import { useSiteSettings } from "@/hooks/use-settings";
 import { pathSegment } from "@/lib/url";
 import { trackEvent } from "@/lib/analytics";
-import { treatmentNavigation } from "@/lib/treatment-navigation";
+import { treatmentDropdownNavigation } from "@/lib/treatment-navigation";
 
 function NavbarSocialLinks({ mobile = false }: { mobile?: boolean }) {
   const linkClass = cn("relative flex h-11 shrink-0 items-center justify-center rounded-full text-primary transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary", mobile ? "w-11 border border-primary/15 bg-accent/50 hover:bg-accent" : "w-5 after:absolute after:inset-y-0 after:-inset-x-3 after:rounded-full after:transition-colors hover:after:bg-accent");
@@ -59,7 +59,7 @@ export function Navbar() {
     queryKey: ["/api/treatments"],
     staleTime: Infinity,
   });
-  const treatments = treatmentNavigation.map((treatment) => ({
+  const treatments = treatmentDropdownNavigation.map((treatment) => ({
     ...treatment,
     shortDescription: cmsTreatments.find((item) => item.id === treatment.id)?.shortDescription,
   }));
