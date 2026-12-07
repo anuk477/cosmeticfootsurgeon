@@ -118,7 +118,7 @@ export default function Contact() {
       <main>
         <section className="bg-secondary/30 py-8 md:py-10">
           <div className="container mx-auto px-4 md:px-6 text-center">
-            <motion.h1 
+            <motion.h1
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               className="text-3xl md:text-4xl font-serif leading-tight text-primary text-balance mb-3"
@@ -135,7 +135,73 @@ export default function Contact() {
         <section className="py-20">
           <div className="container mx-auto px-4 md:px-6">
             <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
-              <div className="space-y-8">
+              <div className="bg-white p-8 rounded-2xl shadow-sm border border-border lg:col-start-2 lg:row-start-1">
+                <h2 className="text-2xl font-serif text-primary mb-6" data-testid="text-form-title">{formTitle}</h2>
+                <form onSubmit={handleSubmit}>
+                  <fieldset className="min-w-0 space-y-6">
+                  <div className="grid gap-2">
+                    <Label htmlFor="name">{nameLabel}</Label>
+                    <Input id="name" placeholder={namePlaceholder} required value={formData.name} onChange={handleChange} data-testid="input-name" />
+                  </div>
+
+                  <div className="grid md:grid-cols-2 gap-4">
+                    <div className="grid gap-2">
+                      <Label htmlFor="phone">{phoneLabel}</Label>
+                      <Input id="phone" type="tel" placeholder={phonePlaceholder} required value={formData.phone} onChange={handleChange} data-testid="input-phone" />
+                    </div>
+                    <div className="grid gap-2">
+                      <Label htmlFor="email">{emailLabel}</Label>
+                      <Input id="email" type="email" placeholder={emailPlaceholder} required value={formData.email} onChange={handleChange} data-testid="input-email" />
+                    </div>
+                  </div>
+
+                  <fieldset aria-labelledby="photos-heading" className="space-y-1.5 rounded-xl border border-border bg-secondary/20 px-4 py-3">
+                    <p id="photos-heading" className="font-semibold text-primary">Photos of your feet</p>
+                    <div className="grid gap-1.5">
+                      <Label htmlFor="photos">Attach photos (optional)</Label>
+                      <div className="flex flex-wrap items-center gap-3">
+                        <Button type="button" variant="outline" className="min-h-11 border-primary/30 bg-white px-4 text-primary hover:bg-primary/5" onClick={() => fileRef.current?.click()}>Add photos</Button>
+                        <span className="text-sm text-muted-foreground" aria-live="polite">{photos.length ? `${photos.length} photo${photos.length === 1 ? "" : "s"} selected` : "No photos selected"}</span>
+                      </div>
+                      <Input ref={fileRef} id="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={(event) => setPhotos(Array.from(event.target.files ?? []))} aria-describedby="photo-help" className="sr-only h-px w-px min-w-0" tabIndex={-1} />
+                    </div>
+                    <label className="flex items-start gap-2.5 py-1 text-sm leading-snug"><input className="mt-0.5 h-4 w-4 shrink-0 accent-primary" type="radio" name="examinationPreference" checked={photoConsent} onChange={() => { setPhotoConsent(true); setInPersonPreference(false); }} /> <span>I explicitly consent to the practice using the photos I send to assess my enquiry. I can withdraw this consent by contacting the practice.</span></label>
+                    <label className="flex items-start gap-2.5 py-1 text-sm leading-snug"><input className="mt-0.5 h-4 w-4 shrink-0 accent-primary" type="radio" name="examinationPreference" checked={inPersonPreference} onChange={() => { setInPersonPreference(true); setPhotoConsent(false); }} /> <span>I would prefer a free 20-minute consultation so my feet can be examined in person.</span></label>
+                    <p id="photo-help" className="text-xs leading-relaxed text-muted-foreground">Photos are optional. If you send them, attach up to 3 clear JPG, PNG or WebP images, up to 5 MB each. Please select at least one of the options above.</p>
+                  </fieldset>
+
+                  <div className="grid gap-2">
+                    <Label htmlFor="message">{messageLabel}</Label>
+                    <Textarea
+                      id="message"
+                      placeholder={messagePlaceholder}
+                      className="min-h-[120px]"
+                      required
+                      value={formData.message}
+                      onChange={handleChange}
+                      data-testid="input-message"
+                    />
+                  </div>
+
+
+
+                  <p className="text-sm leading-relaxed text-muted-foreground">
+                    Read our <Link href="/privacy-policy" className="text-primary underline underline-offset-4">Privacy Policy</Link> for how we handle your enquiry, health information and optional photos, and our <Link href="/terms-of-service" className="text-primary underline underline-offset-4">Terms of Service</Link> for using this website. Sending an enquiry does not book treatment or sign you up for marketing.
+                  </p>
+
+                  <Button
+                    type="submit"
+                    className="w-full bg-primary text-white hover:bg-primary/90 h-12 text-lg font-serif"
+                    disabled={isSubmitting}
+                    data-testid="button-submit"
+                  >
+                    {isSubmitting ? "Sending..." : formButton}
+                  </Button>
+                  </fieldset>
+                </form>
+              </div>
+
+              <div className="space-y-8 lg:col-start-1 lg:row-start-1">
                 <div>
                   <h2 className="text-3xl font-serif text-primary mb-6">{getInTouchTitle}</h2>
                   <p className="text-muted-foreground mb-8" data-testid="text-contact-getintouch">
@@ -199,72 +265,6 @@ export default function Contact() {
                     </CardContent>
                   </Card>
                 </div>
-              </div>
-
-              <div className="bg-white p-8 rounded-2xl shadow-sm border border-border">
-                <h2 className="text-2xl font-serif text-primary mb-6" data-testid="text-form-title">{formTitle}</h2>
-                <form onSubmit={handleSubmit}>
-                  <fieldset className="min-w-0 space-y-6">
-                  <div className="grid gap-2">
-                    <Label htmlFor="name">{nameLabel}</Label>
-                    <Input id="name" placeholder={namePlaceholder} required value={formData.name} onChange={handleChange} data-testid="input-name" />
-                  </div>
-                  
-                  <div className="grid md:grid-cols-2 gap-4">
-                    <div className="grid gap-2">
-                      <Label htmlFor="phone">{phoneLabel}</Label>
-                      <Input id="phone" type="tel" placeholder={phonePlaceholder} required value={formData.phone} onChange={handleChange} data-testid="input-phone" />
-                    </div>
-                    <div className="grid gap-2">
-                      <Label htmlFor="email">{emailLabel}</Label>
-                      <Input id="email" type="email" placeholder={emailPlaceholder} required value={formData.email} onChange={handleChange} data-testid="input-email" />
-                    </div>
-                  </div>
-
-                  <fieldset aria-labelledby="photos-heading" className="space-y-1.5 rounded-xl border border-border bg-secondary/20 px-4 py-3">
-                    <p id="photos-heading" className="font-semibold text-primary">Photos of your feet</p>
-                    <div className="grid gap-1.5">
-                      <Label htmlFor="photos">Attach photos (optional)</Label>
-                      <div className="flex flex-wrap items-center gap-3">
-                        <Button type="button" variant="outline" className="min-h-11 border-primary/30 bg-white px-4 text-primary hover:bg-primary/5" onClick={() => fileRef.current?.click()}>Add photos</Button>
-                        <span className="text-sm text-muted-foreground" aria-live="polite">{photos.length ? `${photos.length} photo${photos.length === 1 ? "" : "s"} selected` : "No photos selected"}</span>
-                      </div>
-                      <Input ref={fileRef} id="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={(event) => setPhotos(Array.from(event.target.files ?? []))} aria-describedby="photo-help" className="sr-only" tabIndex={-1} />
-                    </div>
-                    <label className="flex items-start gap-2.5 py-1 text-sm leading-snug"><input className="mt-0.5 h-4 w-4 shrink-0 accent-primary" type="radio" name="examinationPreference" checked={photoConsent} onChange={() => { setPhotoConsent(true); setInPersonPreference(false); }} /> <span>I explicitly consent to the practice using the photos I send to assess my enquiry. I can withdraw this consent by contacting the practice.</span></label>
-                    <label className="flex items-start gap-2.5 py-1 text-sm leading-snug"><input className="mt-0.5 h-4 w-4 shrink-0 accent-primary" type="radio" name="examinationPreference" checked={inPersonPreference} onChange={() => { setInPersonPreference(true); setPhotoConsent(false); }} /> <span>I would prefer a free 20-minute consultation so my feet can be examined in person.</span></label>
-                    <p id="photo-help" className="text-xs leading-relaxed text-muted-foreground">Photos are optional. If you send them, attach up to 3 clear JPG, PNG or WebP images, up to 5 MB each. Please select at least one of the options above.</p>
-                  </fieldset>
-
-                  <div className="grid gap-2">
-                    <Label htmlFor="message">{messageLabel}</Label>
-                    <Textarea 
-                      id="message" 
-                      placeholder={messagePlaceholder} 
-                      className="min-h-[120px]"
-                      required
-                      value={formData.message}
-                      onChange={handleChange}
-                      data-testid="input-message"
-                    />
-                  </div>
-
-
-
-                  <p className="text-sm leading-relaxed text-muted-foreground">
-                    Read our <Link href="/privacy-policy" className="text-primary underline underline-offset-4">Privacy Policy</Link> for how we handle your enquiry, health information and optional photos, and our <Link href="/terms-of-service" className="text-primary underline underline-offset-4">Terms of Service</Link> for using this website. Sending an enquiry does not book treatment or sign you up for marketing.
-                  </p>
-
-                  <Button 
-                    type="submit" 
-                    className="w-full bg-primary text-white hover:bg-primary/90 h-12 text-lg font-serif"
-                    disabled={isSubmitting}
-                    data-testid="button-submit"
-                  >
-                    {isSubmitting ? "Sending..." : formButton}
-                  </Button>
-                  </fieldset>
-                </form>
               </div>
             </div>
 
