@@ -117,10 +117,10 @@ export function Footer() {
           
           <div className="md:col-span-2">
             <h4 className="font-semibold mb-4 text-primary">{treatmentsHeading}</h4>
-            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-sm text-muted-foreground">
+            <ul className="grid grid-cols-1 gap-x-8 gap-y-1 text-sm text-muted-foreground sm:auto-rows-fr sm:grid-cols-2" data-testid="footer-treatments">
               {footerTreatments.map((t) => (
-                <li key={t.id}>
-                  <Link href={`/treatment/${pathSegment(t.id)}`} className="hover:text-primary transition-colors" data-testid={`link-footer-treatment-${t.id}`}>
+                <li key={t.id} className="min-w-0">
+                  <Link href={`/treatment/${pathSegment(t.id)}`} className="block h-full min-h-11 rounded-sm py-2 leading-5 hover:text-primary transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" data-testid={`link-footer-treatment-${t.id}`}>
                     {t.title}
                   </Link>
                 </li>
