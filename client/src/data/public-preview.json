@@ -1,6 +1,6 @@
 {
   "settings": {
-    "about_content": "<p>Mr Jason Hargrave is a Consultant Podiatric Surgeon with over 26 years of experience in cosmetic and corrective foot surgery. He is recognised as a pioneer in the field, having performed over 20,000 foot operations and developed many of the techniques now used widely across the UK.</p><p>Our specialist centre on Harley Street provides a full range of aesthetic and functional foot procedures in a discreet, private setting. We pride ourselves on delivering outstanding outcomes with minimal recovery times.</p>",
+    "about_content": "<p>Mr Jason Hargrave is a Consultant Podiatric Surgeon with 35 years of experience in cosmetic and corrective foot surgery. He is recognised as a pioneer in the field, having performed over 25,000 foot operations and developed many of the techniques now used widely across the UK.</p><p>Our specialist centre on Harley Street provides a full range of aesthetic and functional foot procedures in a discreet, private setting. We pride ourselves on delivering outstanding outcomes with minimal recovery times.</p>",
     "about_intro": "The Harley Street Foot & Ankle Centre is the UK's first and longest-established specialist centre for aesthetic foot surgery, founded by Mr Jason Hargrave.",
     "about_team_content": "<h2>Our Team</h2><h3>Mr Jason Hargrave</h3><p><strong>Consultant in Podiatric Surgery — Specialist in Cosmetic Foot Surgery</strong></p><p>Mr Hargrave is a strong believer in achieving technical excellence in the field of foot surgery and continues to frequently lecture on seminars and conferences. He has been the Vice Dean of the Directorate of Podiatric Surgery for the Royal College of Podiatrists.</p><p>He is described by colleagues as \"one of the most technically able surgeons within the profession... his clinical reputation is excellent\". Mr Hargrave is a Fellow of the Royal College of Podiatry (surgery); a Consultant in Podiatric Surgery and the UK pioneer and Specialist in Cosmetic Foot Surgery.</p><h3>Dr Aubrey Bristow</h3><p><strong>Consultant Anaesthetist</strong></p><p>Dr Bristow is accredited in both adult and paediatric anaesthesia. His subspecialty is the insertion of lines and ports for long term drug administration.</p><h3>Jackie Morley</h3><p><strong>Practice Manager</strong></p><p>Jackie is the Practice Manager and PA to Mr Hargrave. She is the first point of contact for you. Jackie will confidentially help and advise you with all appointments as well as arranging surgery.</p>",
     "about_title": "Our Team",
@@ -57,9 +57,9 @@
     "home_feature3_text": "Pioneering local anesthesia techniques allow complex surgeries to be performed safely as awake procedures, with 95% of patients choosing this option.",
     "home_feature3_title": "Day Case Surgery",
     "home_hero_badge": "The UK's Premier Centre",
-    "home_hero_subtitle": "Harley Street specialists offering the full range of cosmetic and corrective foot procedures, with over 26 years of expertise.",
+    "home_hero_subtitle": "Harley Street specialists offering the full range of cosmetic and corrective foot procedures, with over 35 years of expertise.",
     "home_hero_title": "The UK's Premier Cosmetic Foot Surgery Centre",
-    "home_introduction_content": "<h2>25 Harley Street, Outpatient Centre</h2>\n<p>Our specialist centre is the first and longest-established cosmetic foot surgery unit in the UK.</p>\n<p>Many of the procedures we use were pioneered in our centre and surgeries that were previously unable to be offered in the UK such as toe-shortening, toe tucks and toe separation for webbed toes, were initiated by the pioneering work of our consultant specialist.</p>\n<h2>The UK’s premier Cosmetic Foot Surgery Centre</h2>\n<p>As the UK’s busiest cosmetic foot surgery clinic, we have carried out over 25,000 procedures, attracting patients from across the world. There is an increased demand for cosmetic surgery in the UK, which now includes the foot. Our most popular procedures include toe-shortening, bunion corrective surgery, corn removal surgery and toe-separation for joined or webbed toes.</p>",
+    "home_introduction_content": "<h2>25 Harley Street, Outpatient Centre</h2>\n<p>Our specialist centre is the first and longest-established cosmetic foot surgery unit in the UK.</p>\n<p>Many of the procedures we use were pioneered in our centre and surgeries that were previously unable to be offered in the UK such as toe-shortening, toe tucks and toe separation for webbed toes, were initiated by the pioneering work of our consultant specialist.</p>\n<h2>The UK’s premier Cosmetic Foot Surgery Centre</h2>\n<p>As the UK’s first and busiest cosmetic foot surgery clinic, we have carried out over 25,000 procedures, attracting patients from across the world. There is an increased demand for cosmetic surgery in the UK, which now includes the foot. Our most popular procedures include toe-shortening, bunion corrective surgery, corn removal surgery and toe-separation for joined or webbed toes.</p>",
     "home_press_names": "The Sun\nDaily Mail\nThe Telegraph\nBella",
     "home_press_title": "As Seen In",
     "home_services_button": "View Procedure",
@@ -337,6 +337,7 @@
       "metaTitle": "",
       "metaDescription": "",
       "images": [
+        "/reference-media/3a6f630151dcda3dcda287cc.jpg",
         "/reference-media/0f0343c05f59743459455804.jpg",
         "/reference-media/e22727e0a3996441f3726878.jpg",
         "/reference-media/c32a332841a16bb247ce5a4a.jpg",

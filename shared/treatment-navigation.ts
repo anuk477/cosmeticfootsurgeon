@@ -17,7 +17,7 @@ export const treatmentNavigation = [
   { id: "ingrown-toenail", title: "Ingrown Toenail Removal" },
 ] as const;
 
-// The reference site's dropdown order is separate from the homepage procedure order.
+// The Treatments dropdown and homepage grid share this order.
 export const treatmentDropdownNavigation = [
   "curved-toe-correction",
   "polydactyly",

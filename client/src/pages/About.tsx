@@ -1,4 +1,4 @@
-import { siteAsset, siteHtml } from "@/lib/preview";
+import { siteHtml } from "@/lib/preview";
 import { pageSeo } from "@shared/site-seo";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -6,6 +6,12 @@ import { motion } from "framer-motion";
 import { Separator } from "@/components/ui/separator";
 import { useSiteSettings } from "@/hooks/use-settings";
 import { usePageMeta } from "@/hooks/use-page-meta";
+
+const teamPortraits = [
+  { name: "Mr Jason Hargrave", file: "jason-hargrave.jpg", width: 150, height: 110 },
+  { name: "Dr Aubrey Bristow", file: "aubrey-bristow.jpg", width: 195, height: 188 },
+  { name: "Jackie Morley", file: "jackie-morley.jpg", width: 199, height: 199 },
+];
 
 export default function About() {
   const settings = useSiteSettings();
@@ -19,7 +25,19 @@ export default function About() {
     settings.about_intro ||
     pageSeo.about.intro;
   const content = settings.about_content || "";
-  const teamContent = (settings.about_team_content || "").replace(/<img\b[^>]*>/gi, "");
+  const teamContent = (settings.about_team_content || "")
+    .replace(/<img\b[^>]*>/gi, "")
+    .replace(/(<h3\b[^>]*>([^<]+)<\/h3>)([\s\S]*?)(?=<h[1-6]\b|$)/gi, (profile, heading, name, bio) => {
+      const portrait = teamPortraits.find((item) => item.name === name.trim());
+      if (!portrait) return profile;
+
+      const { file, width, height } = portrait;
+      return `<div class="mt-8 grid items-start gap-x-6 gap-y-3 sm:grid-cols-[12.5rem_minmax(0,1fr)] sm:grid-rows-[auto_1fr]">
+          <div class="sm:col-start-2 sm:row-start-1 [&>h3]:my-0!">${heading}</div>
+          <img src="/team/${file}" alt="${portrait.name}" width="${width}" height="${height}" class="my-0! h-auto w-full max-w-[12.5rem] rounded-lg sm:col-start-1 sm:row-span-2 sm:row-start-1" />
+          <div class="min-w-0 sm:col-start-2 sm:row-start-2 [&>:first-child]:mt-0! [&>:last-child]:mb-0!">${bio}</div>
+        </div>`;
+    });
 
   return (
     <div className="min-h-screen bg-background font-sans">
@@ -45,26 +63,11 @@ export default function About() {
         {/* Content Section */}
         <section className="py-12 md:py-14">
           <div className="mx-auto w-full max-w-7xl px-4 md:px-8">
-            <div className="grid items-center gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-8">
-              <div
-                className="prose prose-lg prose-slate min-w-0 max-w-none prose-headings:font-serif prose-headings:text-primary prose-blockquote:bg-secondary/30 prose-blockquote:rounded-xl prose-blockquote:border-secondary prose-blockquote:py-4 prose-blockquote:px-6 prose-blockquote:not-italic"
-                dangerouslySetInnerHTML={{ __html: siteHtml(content) }}
-                data-testid="text-about-content"
-              />
-              <div className="relative h-80 overflow-hidden sm:h-[420px] lg:h-[480px]" data-testid="image-harley-street">
-                <img
-                  src={siteAsset("/clinic/25-harley-street-london.jpeg")}
-                  alt="The entrance to our clinic at 25 Harley Street, London"
-                  width={1200}
-                  height={1600}
-                  className="h-full w-full object-cover object-[center_65%]"
-                />
-                <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-r from-background via-background/10 to-transparent" />
-                <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/10" />
-                <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-background to-transparent" />
-                <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 w-6 bg-gradient-to-l from-background to-transparent" />
-              </div>
-            </div>
+            <div
+              className="prose prose-lg prose-slate max-w-none prose-headings:font-serif prose-headings:text-primary prose-blockquote:bg-secondary/30 prose-blockquote:rounded-xl prose-blockquote:border-secondary prose-blockquote:py-4 prose-blockquote:px-6 prose-blockquote:not-italic"
+              dangerouslySetInnerHTML={{ __html: siteHtml(content) }}
+              data-testid="text-about-content"
+            />
 
             {teamContent && (
               <>

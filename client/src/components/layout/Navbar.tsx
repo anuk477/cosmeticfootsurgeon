@@ -47,6 +47,7 @@ export function Navbar() {
   const siteName = settings.site_name || "Cosmetic Foot Surgery";
   const tagline = settings.site_tagline || "The Harley Street Foot & Ankle Centre";
   const phone = settings.contact_phone || "0207 870 1076";
+  const phoneHref = `tel:${phone.trim().replace(/^(\+\d+)\s*\(0\)/, "$1").replace(/[^\d+]/g, "")}`;
   const email = settings.contact_email || "jackie@foot-surgery.co.uk";
   const ctaText = settings.nav_cta_text || "Book Consultation";
   const homeLabel = settings.nav_home_label || "Home";
@@ -77,6 +78,10 @@ export function Navbar() {
   }, []);
 
   const midPoint = Math.ceil(treatments.length / 2);
+  const trackHeaderContact = (channel: "phone" | "email") => {
+    const placement = window.matchMedia("(min-width: 80rem)").matches ? "navbar_desktop" : "navbar_mobile";
+    trackEvent("contact_click", { channel, placement });
+  };
 
   return (
     <nav
@@ -84,13 +89,13 @@ export function Navbar() {
         isScrolled ? "bg-white/95 backdrop-blur-md border-b border-border/40 shadow-sm" : "bg-transparent"
       }`}
     >
-      <div className="xl:hidden bg-primary text-white">
-        <div className="container mx-auto flex flex-wrap items-center justify-center gap-x-4 gap-y-1 px-4 py-2 text-xs">
-          <a href={`tel:${phone.replace(/\s+/g, "")}`} onClick={() => trackEvent("contact_click", { channel: "phone", placement: "navbar_mobile" })} className="flex items-center gap-1.5 hover:opacity-80 transition-opacity" data-testid="link-mobile-header-phone">
+      <div className="bg-primary text-white" data-testid="header-contact-banner">
+        <div className="container mx-auto flex flex-wrap items-center justify-center gap-x-4 gap-y-1 px-4 py-2 text-xs xl:gap-x-6 xl:text-sm">
+          <a href={phoneHref} onClick={() => trackHeaderContact("phone")} className="flex items-center gap-1.5 hover:opacity-80 transition-opacity" data-testid="link-mobile-header-phone">
             <Phone size={12} />
             <span>{phone}</span>
           </a>
-          <a href={`mailto:${email}`} onClick={() => trackEvent("contact_click", { channel: "email", placement: "navbar_mobile" })} className="flex items-center gap-1.5 min-w-0 hover:opacity-80 transition-opacity" data-testid="link-mobile-header-email">
+          <a href={`mailto:${email}`} onClick={() => trackHeaderContact("email")} className="flex items-center gap-1.5 min-w-0 hover:opacity-80 transition-opacity" data-testid="link-mobile-header-email">
             <Mail size={12} className="shrink-0" />
             <span className="truncate">{email}</span>
           </a>
@@ -121,7 +126,7 @@ export function Navbar() {
                 </NavigationMenuTrigger>
                 <NavigationMenuContent>
                   <div
-                    className="grid w-[720px] max-w-[calc(100vw-2rem)] grid-flow-col grid-cols-2 gap-x-4 gap-y-1 p-3 max-h-[calc(100dvh-7rem)] overflow-y-auto bg-white"
+                    className="grid w-[720px] max-w-[calc(100vw-2rem)] grid-flow-col grid-cols-2 gap-x-4 gap-y-1 p-3 max-h-[calc(100dvh-9rem)] overflow-y-auto bg-white"
                     style={{ gridTemplateRows: `repeat(${midPoint}, auto)` }}
                     data-testid="treatment-dropdown"
                   >
@@ -168,7 +173,7 @@ export function Navbar() {
         </div>
 
         <div className="col-start-3 row-start-1 flex flex-nowrap items-center justify-end gap-4 2xl:gap-6">
-          <a href={`tel:${phone.replace(/\s+/g, "")}`} onClick={() => trackEvent("contact_click", { channel: "phone", placement: "navbar_desktop" })} className="hidden min-h-11 min-[1600px]:flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium text-primary hover:text-primary/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <a href={phoneHref} onClick={() => trackEvent("contact_click", { channel: "phone", placement: "navbar_desktop" })} className="hidden min-h-11 min-[1600px]:flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium text-primary hover:text-primary/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
             <Phone size={16} aria-hidden="true" />
             <span data-testid="text-nav-phone">{phone}</span>
           </a>
@@ -235,7 +240,7 @@ export function Navbar() {
                     <LanguageSwitcher />
                     <NavbarSocialLinks mobile />
                   </div>
-                  <a href={`tel:${phone.replace(/\s+/g, "")}`} onClick={() => trackEvent("contact_click", { channel: "phone", placement: "navbar_mobile_menu" })} className="flex min-h-11 items-center gap-2 text-sm font-medium text-primary hover:text-primary/80">
+                  <a href={phoneHref} onClick={() => trackEvent("contact_click", { channel: "phone", placement: "navbar_mobile_menu" })} className="flex min-h-11 items-center gap-2 text-sm font-medium text-primary hover:text-primary/80">
                     <Phone size={16} aria-hidden="true" />
                     <span>{phone}</span>
                   </a>
