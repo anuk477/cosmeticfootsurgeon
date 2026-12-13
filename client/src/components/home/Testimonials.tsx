@@ -1,101 +1,76 @@
-import { useState, useEffect } from "react";
-import { Quote, ChevronLeft, ChevronRight, Star } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
+import { useCookieConsent } from "@/components/CookieConsent";
 import { useSiteSettings } from "@/hooks/use-settings";
+import { clinicGoogleReviews } from "@shared/clinic-google-reviews";
+import { clinicTestimonials } from "@shared/clinic-testimonials";
 import type { Review } from "@shared/schema";
+import { GoogleReviewCard, googleReviewsConfigured, useGoogleReviewFeed } from "./GoogleReviews";
+import { ReviewCarousel, ReviewQuote, ReviewStars } from "./ReviewCarousel";
+
+type Testimonial = Pick<Review, "author" | "quote"> & { rating?: number };
+
+function authorKey(author: string) {
+  return author.toLowerCase().replace(/[\s.,]+/g, "");
+}
+
+const suppliedGoogleAuthors = new Set(clinicGoogleReviews.map(({ author }) => authorKey(author)));
+const originalTestimonial = clinicTestimonials.find(({ author }) => authorKey(author) === "mrldnottingham");
+const defaultTestimonialQuote = "I was over the moon with the service provided. I am healing well and the scar has almost disappeared after only 3 months. Would thoroughly recommend this centre.";
 
 export function Testimonials() {
   const settings = useSiteSettings();
-  const [index, setIndex] = useState(0);
+  const { preferences, openSettings } = useCookieConsent();
+  const googleFeed = useGoogleReviewFeed(preferences.media);
+  const additionalGoogleReviews = googleFeed?.reviews.filter(({ author }) => !suppliedGoogleAuthors.has(authorKey(author))) ?? [];
 
   const { data: reviews = [] } = useQuery<Review[]>({
     queryKey: ["/api/reviews"],
     staleTime: Infinity,
   });
 
-  const fallback: Pick<Review, "quote" | "author" | "rating">[] = [
+  const fallback: Testimonial[] = [
     {
-      quote:
-        settings.testimonial_quote ||
-        "I was over the moon with the service provided. I am healing well and the scar has almost disappeared after only 3 months. Would thoroughly recommend this centre.",
+      quote: settings.testimonial_quote || defaultTestimonialQuote,
       author: settings.testimonial_author || "Mr L. D., Nottingham",
       rating: 5,
     },
   ];
 
-  const items = reviews.length > 0 ? reviews : fallback;
-  const safeIndex = index % items.length;
-  const current = items[safeIndex];
-
-  useEffect(() => {
-    if (items.length <= 1) return;
-    const timer = setInterval(() => setIndex((i) => (i + 1) % items.length), 8000);
-    return () => clearInterval(timer);
-  }, [items.length]);
-
-  const prev = () => setIndex((i) => (i - 1 + items.length) % items.length);
-  const next = () => setIndex((i) => (i + 1) % items.length);
+  const featured = reviews.length > 0 ? reviews : fallback;
+  const featuredAuthors = new Set(featured.map(({ author }) => authorKey(author)));
+  const items: Testimonial[] = [
+    ...featured.map((review) => (
+      originalTestimonial && authorKey(review.author) === authorKey(originalTestimonial.author) && review.quote === defaultTestimonialQuote
+        ? { ...review, quote: originalTestimonial.quote }
+        : review
+    )),
+    ...clinicTestimonials.filter(({ author }) => !featuredAuthors.has(authorKey(author))),
+  ];
 
   return (
-    <section className="py-10 md:py-12 bg-primary text-primary-foreground relative overflow-hidden">
-      {/* Abstract Background Element */}
-      <div className="absolute top-0 right-0 w-1/2 h-full bg-white/5 rounded-l-full blur-3xl pointer-events-none" />
+    <section id="testimonials" aria-labelledby="testimonials-heading" className="scroll-mt-28 py-12 md:py-16 bg-primary text-primary-foreground relative overflow-hidden">
+      <div className="w-full px-4 text-center md:px-6">
+        <h2 id="testimonials-heading" className="mb-7 text-3xl text-primary-foreground md:text-4xl">Patient testimonials</h2>
+        <ReviewCarousel label="Patient testimonial carousel">
+          {clinicGoogleReviews.map((review) => (
+            <GoogleReviewCard key={`google-supplied-${review.author}`} review={review} />
+          ))}
+          {additionalGoogleReviews.map((review, index) => (
+            <GoogleReviewCard key={review.sourceUrl || `google-live-${index}`} review={review} attributions={googleFeed?.attributions} />
+          ))}
+          {items.map(({ author, quote, rating }) => (
+            <figure key={`${author}:${quote}`} className="flex w-full flex-col gap-3 rounded-xl bg-background p-5 text-left text-foreground md:p-6">
+              <figcaption className="text-xs font-semibold uppercase tracking-wide text-primary">{author}</figcaption>
+              {rating != null && rating > 0 && <ReviewStars rating={rating} />}
+              <ReviewQuote quote={`“${quote}”`} />
+            </figure>
+          ))}
+        </ReviewCarousel>
 
-      <div className="container px-4 md:px-6 mx-auto relative z-10 text-center">
-        <Quote className="w-8 h-8 mx-auto mb-3 text-secondary opacity-80" />
-
-        {current.rating > 0 && (
-          <div className="flex items-center justify-center gap-1 mb-4" data-testid="rating-testimonial">
-            {Array.from({ length: 5 }).map((_, i) => (
-              <Star
-                key={i}
-                className={`w-5 h-5 ${i < current.rating ? "text-secondary fill-secondary" : "text-white/25"}`}
-              />
-            ))}
-          </div>
-        )}
-
-        <blockquote className="text-2xl md:text-4xl font-serif italic mb-4 max-w-4xl mx-auto leading-normal" data-testid="text-testimonial-quote">
-          "{current.quote}"
-        </blockquote>
-
-        <cite className="not-italic text-secondary font-medium tracking-wider text-sm uppercase" data-testid="text-testimonial-author">
-          — {current.author}
-        </cite>
-
-        {items.length > 1 && (
-          <div className="flex items-center justify-center gap-4 mt-5">
-            <button
-              type="button"
-              onClick={prev}
-              aria-label="Previous review"
-              data-testid="button-testimonial-prev"
-              className="flex items-center justify-center w-10 h-10 rounded-full bg-white/10 hover:bg-white/25 transition-colors"
-            >
-              <ChevronLeft className="w-5 h-5" />
-            </button>
-            <div className="flex items-center gap-2">
-              {items.map((_, i) => (
-                <button
-                  key={i}
-                  type="button"
-                  onClick={() => setIndex(i)}
-                  aria-label={`Go to review ${i + 1}`}
-                  data-testid={`button-testimonial-dot-${i}`}
-                  className={`w-2 h-2 rounded-full transition-colors ${i === safeIndex ? "bg-secondary" : "bg-white/30 hover:bg-white/50"}`}
-                />
-              ))}
-            </div>
-            <button
-              type="button"
-              onClick={next}
-              aria-label="Next review"
-              data-testid="button-testimonial-next"
-              className="flex items-center justify-center w-10 h-10 rounded-full bg-white/10 hover:bg-white/25 transition-colors"
-            >
-              <ChevronRight className="w-5 h-5" />
-            </button>
-          </div>
+        {googleReviewsConfigured && !preferences.media && (
+          <button type="button" onClick={openSettings} className="mt-4 min-h-11 px-2 text-sm text-primary-foreground underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+            Allow live Google reviews
+          </button>
         )}
       </div>
     </section>

@@ -1,4 +1,4 @@
-// Keep desktop and mobile navigation in the same order, even without the CMS.
+// Keep the Treatments menu and homepage cards in the same order, even without the CMS.
 // Original treatment titles are preserved alongside the newer procedures.
 export const treatmentNavigation = [
   { id: "corn-removal", title: "Corn Removal Surgery" },
@@ -11,33 +11,11 @@ export const treatmentNavigation = [
   { id: "toe-deformities", title: "Toe Deformities" },
   { id: "curved-toe-correction", title: "Curved toe correction - clinodactyly deformity" },
   { id: "overlapping-toe", title: "Overriding or overlapping 5th (little) toes" },
-  { id: "polydactyly", title: "Polydactyly correction" },
   { id: "toe-tuft", title: "Tufted big toe - toe plasty" },
+  { id: "polydactyly", title: "Polydactyly correction" },
   { id: "toe-lengthening", title: "Toe Lengthening" },
   { id: "ingrown-toenail", title: "Ingrown Toenail Removal" },
 ] as const;
-
-// The Treatments dropdown and homepage grid share this order.
-export const treatmentDropdownNavigation = [
-  "curved-toe-correction",
-  "polydactyly",
-  "toe-tuft",
-  "overlapping-toe",
-  "toe-shortening",
-  "bunion-surgery",
-  "foot-narrowing",
-  "corn-removal",
-  "joined-toes",
-  "toe-deformities",
-  "lumps-and-bumps",
-  "ingrown-toenail",
-  "toe-lengthening",
-  "tailors-bunion",
-].map((id) => {
-  const treatment = treatmentNavigation.find((item) => item.id === id);
-  if (!treatment) throw new Error(`Missing dropdown treatment: ${id}`);
-  return treatment;
-});
 
 const treatmentOrder = new Map<string, number>(
   treatmentNavigation.map((treatment, index) => [treatment.id, index]),

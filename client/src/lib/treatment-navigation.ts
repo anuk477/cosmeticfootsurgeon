@@ -1,1 +1,1 @@
-export { treatmentNavigation, treatmentDropdownNavigation } from "@shared/treatment-navigation";
+export { treatmentNavigation } from "@shared/treatment-navigation";

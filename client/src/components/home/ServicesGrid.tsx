@@ -4,15 +4,11 @@ import { useQuery } from "@tanstack/react-query";
 import { useSiteSettings } from "@/hooks/use-settings";
 import { pathSegment } from "@/lib/url";
 import { trackEvent } from "@/lib/analytics";
-import { treatmentDropdownNavigation } from "@/lib/treatment-navigation";
 
 import type { Treatment } from "@shared/schema";
 import { procedureTreatments } from "@shared/treatment-content";
 import { homeSeo } from "@shared/home-content";
-
-const dropdownOrder = new Map<string, number>(
-  treatmentDropdownNavigation.map(({ id }, index) => [id, index]),
-);
+import { orderTreatments } from "@shared/treatment-navigation";
 
 export function ServicesGrid() {
   const { data: cmsTreatments, isLoading } = useQuery<Pick<Treatment, "id" | "title" | "shortDescription">[]>({
@@ -21,9 +17,7 @@ export function ServicesGrid() {
   const settings = useSiteSettings();
 
   const treatments = cmsTreatments ?? (import.meta.env.DEV ? procedureTreatments : []);
-  const featured = [...treatments].sort((a, b) =>
-    (dropdownOrder.get(a.id) ?? dropdownOrder.size) - (dropdownOrder.get(b.id) ?? dropdownOrder.size),
-  );
+  const featured = orderTreatments(treatments);
 
   return (
     <section id="procedures" className="scroll-mt-12 py-24 bg-background">
