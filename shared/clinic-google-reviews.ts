@@ -106,8 +106,9 @@ Thank you so much!`,
     author: "Sharon Horton",
     quote: `I am so pleased with the results.
 
-The whole experience from my phone call to Jackie and from being discharged was …`,
-    excerpt: true,
+The whole experience from my phone call to Jackie and from being discharged was very helpful and professional.
+
+I have already recommended your services to a friend.`,
   },
   {
     author: "robert davies",
